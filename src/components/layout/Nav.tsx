@@ -366,7 +366,7 @@ export default function Nav() {
 
         <div className="fs-nav__bar">
           <Link href="/" className="fs-nav__brand" aria-label={`${SITE.name}, home`}>
-            <Logo variant="full" size={34} />
+            <Logo variant="mark" size={34} />
           </Link>
 
           <nav className="fs-nav__links" aria-label="Primary">
@@ -420,7 +420,7 @@ export default function Nav() {
         >
           <div className="fs-nav__panel">
             <div className="fs-nav__panel-head">
-              <Logo variant="full" size={34} />
+              <Logo variant="mark" size={34} />
               <button type="button" className="fs-nav__close" onClick={closeMenu} autoFocus>
                 <span className="sr-only">Close menu</span>
                 <span aria-hidden="true">&times;</span>
