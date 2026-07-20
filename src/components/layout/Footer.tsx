@@ -289,7 +289,7 @@ export default function Footer() {
       <footer className="fs-footer">
         <div className="fs-footer__inner">
           <div className="fs-footer__brand">
-            <Logo variant="mark" size={44} />
+            <Logo variant="mark" size={64} />
             <p className="fs-footer__tagline">{SITE.tagline}</p>
             <p className="fs-footer__meta">{SITE.locality}</p>
           </div>
