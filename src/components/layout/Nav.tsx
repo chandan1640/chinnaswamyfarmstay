@@ -98,6 +98,12 @@ html { scroll-padding-top: calc(var(--fs-nav-h) + 1.5rem); }
   border-radius: 2px;
 }
 
+/* Nudged down a touch so the badge optically centres against the nav links. */
+.fs-nav__brand .fs-logo__mark {
+  position: relative;
+  top: 0.35rem;
+}
+
 .fs-nav__links {
   display: flex;
   align-items: center;
