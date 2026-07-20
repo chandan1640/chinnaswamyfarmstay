@@ -285,11 +285,16 @@ describe('resolveTheme veil and scheme', () => {
     }
   });
 
-  it('reaches full opacity at each swap', () => {
-    // A triangle that never reaches 1 leaves the swap visible under it, which is
-    // the whole thing the veil exists to hide.
-    expect(resolveTheme(0.7).veil).toBeCloseTo(1, 6);
-    expect(resolveTheme(0.95).veil).toBeCloseTo(1, 6);
+  it('peaks at VEIL_PEAK, not full opacity, at each swap', () => {
+    // The veil is deliberately capped below 1 (VEIL_PEAK) so the hard cut it
+    // covers reads as a dimming rather than a blackout. 0.7 and 0.95 are the
+    // exact swap midpoints (HOLD 0.6, then t=0.5 through the remaining 0.4 of
+    // segments 2 and 3), so both should land on the same peak.
+    const first = resolveTheme(0.7).veil;
+    const second = resolveTheme(0.95).veil;
+    expect(first).toBeGreaterThan(0.4);
+    expect(first).toBeLessThan(1);
+    expect(second).toBeCloseTo(first, 6);
   });
 
   it('rests on the anchors with no veil and no motion', () => {

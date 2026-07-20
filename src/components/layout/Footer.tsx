@@ -55,7 +55,11 @@ const FOOTER_CSS = `
 
 .fs-footer__inner {
   display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
+  /* Book gets extra share, not an equal 1fr: "Prakruthi Nilaya" is the
+     longest house name and needs the room to stay one line (see
+     .fs-footer__ctas .fs-cta below) so its pill doesn't wrap and balloon
+     taller than the one above it. */
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
   gap: 4rem 2.5rem;
   width: 100%;
   max-width: 1320px;
@@ -156,6 +160,13 @@ const FOOTER_CSS = `
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
+}
+
+/* Kept to one line: a wrapped label on a 999px border-radius pill balloons
+   into a tall capsule, which then sits taller than its sibling pill above
+   and reads as the column being misaligned rather than as two equal CTAs. */
+.fs-footer__ctas .fs-cta {
+  white-space: nowrap;
 }
 
 .fs-footer__legend {

@@ -112,12 +112,20 @@ const HERO_CSS = `
 }
 
 /*
- * The copy's ground. Full bleed to both edges (the hero clips it), rising 6rem
- * above the block and running past its foot, with the top 4rem of that spent
- * feathering into whatever land is above. The feather therefore finishes clear
- * of the eyebrow (the block's own top padding is the margin of safety), and
- * because the whole element is sized to the TEXT there is no viewport at which
- * the headline can slide off its ground.
+ * The copy's ground. Full bleed to both edges (the hero clips it), rising 14rem
+ * above the block and running past its foot, with the top 12rem of that spent
+ * feathering into whatever land is above. A short feather next to the busy sky
+ * gradient behind it reads as a hard stripe rather than an emergence, so the
+ * fade is stretched out until the eye has room to cross it. It still finishes
+ * clear of the eyebrow (the block's own top padding is the margin of safety),
+ * and because the whole element is sized to the TEXT there is no viewport at
+ * which the headline can slide off its ground.
+ *
+ * The foot fades too, over its trailing 3rem. That falls entirely inside the
+ * block's own bottom padding (--fs-hero-clearance plus a further 1.5-3rem,
+ * always well over 3rem), so the fade never reaches a glyph — it only softens
+ * the straight edge the old hard stop cut across the land's curved silhouette
+ * underneath, which is what read as a pasted-on card rather than ground.
  */
 .fs-hero__copy::before {
   content: "";
@@ -125,9 +133,15 @@ const HERO_CSS = `
   z-index: -1;
   left: -50vw;
   right: -50vw;
-  top: -6rem;
+  top: -14rem;
   bottom: -2rem;
-  background: linear-gradient(to bottom, transparent 0, var(--fs-land-near) 4rem);
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--fs-land-near) 12rem,
+    var(--fs-land-near) calc(100% - 3rem),
+    transparent 100%
+  );
 }
 
 /*
@@ -135,6 +149,13 @@ const HERO_CSS = `
  * field, the bunds and the pond are visible beside the copy rather than buried
  * under it. The opaque run is 50vw (the bleed) plus the gutter plus the copy
  * width, which is exactly where the longest possible line of text ends.
+ *
+ * The reveal itself is a long run (22rem, not the original 9rem): the ground's
+ * flat, legibility-tuned tone and the land art's own drawn gradient are
+ * related but not identical, and a short mask made that difference read as a
+ * seam between two pictures rather than one continuous field. Stretching the
+ * distance gives the eye room to lose track of exactly where one becomes the
+ * other.
  *
  * Narrow viewports keep the full-width ground: there is no room beside the text
  * to show anything in, and a fade would only clip the paragraph.
@@ -145,8 +166,8 @@ const HERO_CSS = `
 @media (min-width: 64rem) {
   .fs-hero__copy::before {
     --fs-hero-ground-end: calc(50vw + var(--fs-hero-gutter) + var(--fs-hero-copy-w) + 1rem);
-    -webkit-mask-image: linear-gradient(to right, currentColor 0 var(--fs-hero-ground-end), transparent calc(var(--fs-hero-ground-end) + 9rem));
-    mask-image: linear-gradient(to right, currentColor 0 var(--fs-hero-ground-end), transparent calc(var(--fs-hero-ground-end) + 9rem));
+    -webkit-mask-image: linear-gradient(to right, currentColor 0 var(--fs-hero-ground-end), transparent calc(var(--fs-hero-ground-end) + 22rem));
+    mask-image: linear-gradient(to right, currentColor 0 var(--fs-hero-ground-end), transparent calc(var(--fs-hero-ground-end) + 22rem));
   }
 }
 

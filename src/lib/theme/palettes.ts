@@ -163,7 +163,12 @@ export const PALETTES: Record<Phase, PaletteSpec> = {
     lightWarm: 'rgba(166, 124, 51, 0.24)',
     lightCool: 'rgba(62, 92, 99, 0.2)',
     ink: '#2c231f',
-    inkMuted: '#5d4a3f',
+    // Cooler and lower-chroma than the warm-brown original (#5d4a3f), which
+    // measured a comfortable 6.02:1 against paper but sat in the same
+    // warm-tan hue family as the paper itself, so it read as "too close"
+    // despite passing on luminance alone. This clears 6.48:1 while pulling
+    // away from paper's hue, not just its lightness.
+    inkMuted: '#454a4c',
     paper: '#e8d9c4',
     paperRaised: '#f2e7d6',
     accent: '#7a5a23',

@@ -5,9 +5,10 @@
  * site is on. Those two crossings cannot be blended: interpolating dark ink on
  * light ground towards light ink on dark ground passes through a point where the
  * two meet and nothing is readable. So the palette hard-cuts in a single frame,
- * and this veil, painted in the incoming paper colour, fades up to hide the cut
- * and back down afterwards. The result reads as the light changing over the whole
- * property rather than as a flash.
+ * and this veil, cross-fading between the outgoing and incoming paper colour,
+ * dims up to soften the cut and back down afterwards. Its opacity curve (see
+ * `cycle.ts`) is eased and capped well under full, so the result reads as the
+ * light changing over the whole property rather than as a flash.
  *
  * It sits above everything, the sky and the grain included, because a veil with
  * the grain still multiplying over it would show the texture brightening as the

@@ -91,8 +91,15 @@ export default function TourTeaser() {
             </span>
 
             <span
-              className="absolute right-0 bottom-0 left-0 px-[var(--space-s)] py-[var(--space-xs)] font-mono text-[0.8rem] tracking-[var(--tracking-wide)] uppercase"
-              style={{ background: 'var(--scrim)', color: 'var(--mist)' }}
+              className="absolute right-0 bottom-0 left-0 px-[var(--space-s)] pt-[var(--space-l)] pb-[var(--space-xs)] font-mono text-[0.8rem] tracking-[var(--tracking-wide)] uppercase"
+              style={{
+                // Solid through the text and fading out well above it, so the
+                // bar melts into the photo instead of cutting across it with a
+                // hard edge.
+                background:
+                  'linear-gradient(to top, var(--scrim) 0%, var(--scrim) 50%, transparent 100%)',
+                color: 'var(--mist)',
+              }}
             >
               {tourTeaser.stillCaption}
             </span>

@@ -13,9 +13,10 @@
  *
  *   Across an inversion (dusk to night, night to dawn) nothing blends. The
  *   palette holds on the outgoing anchor, swaps in a single frame, and holds on
- *   the incoming one. A full-viewport veil is faded in and out over the swap so
- *   the visitor reads it as the light changing over the whole property rather
- *   than as a flash. This is the only way to cross from dark-ink-on-light to
+ *   the incoming one. A full-viewport veil is faded in and out over the swap,
+ *   eased rather than linear and capped below full opacity (`VEIL_PEAK`), so it
+ *   reads as a dimming of the light over the whole property rather than a
+ *   blackout. This is the only way to cross from dark-ink-on-light to
  *   light-ink-on-dark without passing through an unreadable middle.
  */
 
@@ -31,6 +32,14 @@ import {
 
 export const SEGMENT_MS = 9_000;
 export const DAY_MS = SEGMENT_MS * PHASES.length;
+
+/**
+ * Ceiling on the veil's opacity. The swap underneath still happens in one
+ * frame, but a veil that never goes fully opaque reads as a dimming of the
+ * scene rather than a blackout, which is what a viewer actually means by "the
+ * light changed" rather than "the page flashed."
+ */
+const VEIL_PEAK = 0.55;
 
 /**
  * Fraction of a segment spent holding the outgoing phase before the transition
@@ -119,13 +128,21 @@ export function resolveTheme(cycle: number): ResolvedTheme {
       PALETTES.night.ink,
     );
 
+    // A tent, transparent at the edges of the ramp and at its fullest right
+    // at the swap, but eased through `smoothstep` rather than a linear peak
+    // (which had a sharp corner exactly where the palette cuts) and capped
+    // below full opacity so the swap is dimmed rather than blacked out.
+    const tent = t <= 0 || t >= 1 ? 0 : 1 - Math.abs(2 * t - 1);
+
     return {
       palette,
       phase,
       colorScheme: spec.colorScheme,
-      // Triangle: transparent at the edges of the ramp, opaque at the swap.
-      veil: t <= 0 || t >= 1 ? 0 : 1 - Math.abs(2 * t - 1),
-      veilColor: toSpec.paper,
+      veil: smoothstep(tent) * VEIL_PEAK,
+      // Cross-fades from the outgoing to the incoming paper across the ramp,
+      // so the wash itself drifts in colour instead of snapping to the new
+      // phase's tone the instant the veil appears.
+      veilColor: mixColor(fromSpec.paper, toSpec.paper, t),
     };
   }
 

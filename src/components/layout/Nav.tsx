@@ -29,9 +29,14 @@
  * and sets `scroll-padding-top` so that an in-page anchor (`/stay#chinnaswamy`,
  * for one) does not land its heading behind the bar.
  *
- * The scroll listener flips one attribute at 24px and does nothing else: above
- * the fold the bar is pure type over the sky, below it a translucent paper wash
- * appears so the links stay legible over whatever section has scrolled up.
+ * The scroll listener does two things. Above 24px it swaps in a translucent
+ * paper wash so the links stay legible over whatever section has scrolled up;
+ * above the fold the bar is pure type over the sky. Separately, it tracks
+ * scroll direction and slides the whole bar off the top on the way down,
+ * bringing it back on any scroll up — it isn't needed while a visitor is
+ * reading down a page, and hiding it gives the scenery the full frame. That
+ * hide is cancelled under 820px, where the toggle button is the only way to
+ * reach the menu and has to stay reachable regardless of scroll direction.
  */
 
 'use client';
@@ -46,7 +51,9 @@ import { SITE } from '@/content/site';
 
 const NAV_CSS = `
 :root {
-  --fs-nav-h: clamp(3.75rem, 3rem + 2vw, 4.75rem);
+  /* Sized to clear the 72px logo mark plus its 0.7rem downward nudge
+     (Logo/fs-nav__brand below) with room either side, not just the type. */
+  --fs-nav-h: clamp(6rem, 5rem + 2vw, 6.75rem);
 }
 
 /*
@@ -62,8 +69,10 @@ html { scroll-padding-top: calc(var(--fs-nav-h) + 1.5rem); }
   inset-inline: 0;
   z-index: 40;
   color: var(--ink);
+  transform: translateY(0);
   transition: background-color 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+              box-shadow 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /*
@@ -75,6 +84,18 @@ html { scroll-padding-top: calc(var(--fs-nav-h) + 1.5rem); }
   background-color: color-mix(in srgb, var(--paper) 74%, transparent);
   backdrop-filter: blur(12px) saturate(1.1);
   box-shadow: 0 1px 0 var(--hairline);
+}
+
+/*
+ * Scrolling down past the fold slides the bar off the top; any upward scroll
+ * (or a return near the top) brings it straight back. It isn't needed while
+ * a visitor is reading their way down a page, and hiding it gives the
+ * scenery the full frame. Cancelled below 820px (see the mobile breakpoint
+ * further down): that's where the toggle button IS the only way to reach the
+ * menu, so it has to stay put regardless of scroll direction.
+ */
+.fs-nav[data-hidden="true"] {
+  transform: translateY(-100%);
 }
 
 .fs-nav__bar {
@@ -98,10 +119,10 @@ html { scroll-padding-top: calc(var(--fs-nav-h) + 1.5rem); }
   border-radius: 2px;
 }
 
-/* Nudged down a touch so the badge optically centres against the nav links. */
+/* Nudged down so the badge optically centres against the nav links. */
 .fs-nav__brand .fs-logo__mark {
   position: relative;
-  top: 0.35rem;
+  top: 0.7rem;
 }
 
 .fs-nav__links {
@@ -302,6 +323,9 @@ html { scroll-padding-top: calc(var(--fs-nav-h) + 1.5rem); }
 @media (max-width: 820px) {
   .fs-nav__links { display: none; }
   .fs-nav__toggle { display: inline-flex; }
+  /* The toggle lives here and must always be reachable, scroll direction
+     notwithstanding. */
+  .fs-nav[data-hidden="true"] { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -322,12 +346,25 @@ function isActive(pathname: string, href: string): boolean {
 export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  // Hidden while scrolling down past the fold, shown again on any upward
+  // scroll or near the top. CSS cancels this under 820px, where the bar's own
+  // toggle is the only way to reach the menu and must stay reachable.
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // A small dead zone (24px) before hiding, so a jitter of a pixel or two
+      // near the top doesn't flicker the bar.
+      setHidden(y > lastY && y > 24);
+      lastY = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -364,7 +401,11 @@ export default function Nav() {
     <>
       <style href="fs-nav" precedence="medium" dangerouslySetInnerHTML={{ __html: NAV_CSS }} />
 
-      <header className="fs-nav" data-scrolled={scrolled ? 'true' : 'false'}>
+      <header
+        className="fs-nav"
+        data-scrolled={scrolled ? 'true' : 'false'}
+        data-hidden={hidden && !open ? 'true' : 'false'}
+      >
         {/* First focusable thing in the header, and so on the page. */}
         <a className="fs-skip" href="#main">
           Skip to content
