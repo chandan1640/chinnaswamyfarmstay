@@ -25,10 +25,17 @@
 
 import { isPlaceholder, type Fact } from '@/content/facts';
 
-/** The badge itself, for callers that render a fact's value themselves. */
+/**
+ * The badge itself, for callers that render a fact's value themselves.
+ *
+ * `fs-flag` is the marker the stylesheet counts (see `.fs-flag` in
+ * `globals.css`) to number every unconfirmed fact on the page in document
+ * order, with no JavaScript and no counter threaded through the dozen
+ * components that can render one of these.
+ */
 export function Provisional() {
   return (
-    <span className="provisional">
+    <span className="provisional fs-flag">
       {/* Said in the guest's terms, not the owner's: this is a caveat on the
           claim, not a task label. */}
       Not confirmed

@@ -265,7 +265,7 @@ const FOOTER_CSS = `
 function FactText({ fact }: { fact: Fact<string> }) {
   if (!isPlaceholder(fact)) return <>{fact.value}</>;
   return (
-    <span className="fs-footer__provisional" title={fact.note}>
+    <span className="fs-footer__provisional fs-flag" title={fact.note}>
       {fact.value}
       <span className="sr-only"> (to be confirmed)</span>
     </span>
@@ -309,7 +309,7 @@ export default function Footer() {
             <h2 className="fs-footer__heading">Find us</h2>
             <address className="fs-footer__address">
               {isPlaceholder(ADDRESS) ? (
-                <span className="fs-footer__provisional" title={ADDRESS.note}>
+                <span className="fs-footer__provisional fs-flag" title={ADDRESS.note}>
                   {ADDRESS.value.map((line) => (
                     <span key={line} style={{ display: 'block' }}>
                       {line}
