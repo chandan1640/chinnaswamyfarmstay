@@ -1,26 +1,542 @@
-@import "tailwindcss";
+/*
+ * The whole stylesheet. Tailwind v4, CSS first, no tailwind.config.js anywhere.
+ *
+ * READING ORDER MATTERS AND IS NOT ARBITRARY.
+ *
+ *   1. `tailwindcss` brings in preflight and the default theme, the full
+ *      default colour scale included.
+ *   2. `theme.css` registers the fourteen phase tokens with `@property`, so they
+ *      exist, typed as colours, with a dawn fallback, before anything reads them.
+ *   3. The default colour scale is deleted.
+ *   4. Our semantic colours are declared with `@theme inline`.
+ *
+ * STEP 3 IS THE LOAD-BEARING ONE. Not re-exporting Tailwind's palette does
+ * nothing: the palette ships inside the `tailwindcss` import, so `text-slate-600`
+ * would keep compiling happily. A component written against stock Tailwind would
+ * look correct in review and then sit frozen at one colour while the rest of the
+ * site moved through the day. `--color-*: initial` empties the namespace, so
+ * `text-slate-600` is not a class at all and the mistake is a missing style you
+ * notice in the first screenshot rather than a subtle one you never do.
+ *
+ * STEP 4'S `inline` KEYWORD IS REQUIRED AND IS NOT A STYLE PREFERENCE. A plain
+ * `@theme` block resolves each value once, at build time, and bakes the result
+ * into the utility: `.text-ink { color: #3b2f2a }`, frozen at dawn forever.
+ * `@theme inline` emits the reference instead: `.text-ink { color: var(--ink) }`.
+ * Since the rAF loop in `lib/theme/store.ts` rewrites `--ink` on `<html>` sixty
+ * times a second, that indirection is the entire mechanism by which the site
+ * recolours. Drop the keyword and every utility on every page goes permanently,
+ * silently dawn. There is no build step that checks this; the compiled output
+ * was read by hand and it does emit `var(--ink)`.
+ *
+ * WHAT IS DELIBERATELY NOT HERE: any `background-color` on `<body>`. The page
+ * background IS the sky. `SkyLayer` paints a fixed three-stop gradient at
+ * `z-index: -1` and ships an unlayered `body { background-color: transparent }`
+ * of its own to stop body's box painting over it. Reinstating an opaque body
+ * background here would hide the entire time-of-day system behind a flat
+ * rectangle.
+ */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+@import "./theme.css";
+
+/*
+ * Empty the entire `--color-*` namespace. `bg-red-500`, `text-slate-600`,
+ * `border-gray-200` and friends stop existing. `transparent`, `currentColor` and
+ * `inherit` survive: they are keywords the colour utilities handle directly, not
+ * theme entries.
+ */
+@theme {
+  --color-*: initial;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* The phase tokens, as utilities. See the note above about `inline`. */
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+
+  /*
+   * `accent` is accent TEXT and `accent-fill` is the fill it sits on. They are
+   * different colours on the three light phases, for an accessibility reason
+   * recorded in palettes.ts: raw brand turmeric measures 2.2 to 2.6 against the
+   * light papers, so small accent text uses a darkened same-hue value while
+   * fills keep the brand colour. `text-accent` and `bg-accent-fill` are correct.
+   * `bg-accent` is almost always a bug.
+   */
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-text: var(--accent-text);
+
+  --color-hairline: var(--hairline);
+  --color-scrim: var(--scrim);
+
+  /*
+   * Compatibility aliases for components written against the earlier token
+   * names, so a parallel track's file keeps compiling while it is renamed.
+   * Prefer the names above in anything new. These four go away once `bg-surface`,
+   * `bg-bg`, `text-accent-ink` and `border-hairline-strong` are gone from the
+   * tree.
+   */
+  --color-bg: var(--paper);
+  --color-surface: var(--paper-raised);
+  --color-accent-ink: var(--accent-text);
+  --color-hairline-strong: var(--ink-muted);
+
+  /*
+   * Three families, injected by `next/font` in the root layout and self-hosted
+   * at build time, so there is no third-party request on the critical path.
+   * Fraunces carries the display type (it has a real italic, which the hero's
+   * second line needs, and an optical size axis); Hanken Grotesk carries the
+   * prose; IBM Plex Mono carries the eyebrows, section codes and button labels,
+   * which are letterspaced uppercase and want even widths.
+   */
+  --font-display: var(--font-fraunces), georgia, "Times New Roman", serif;
+  --font-body: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, sfmono-regular, monospace;
+
+  /* Aliases, so `font-serif` and `font-sans` mean what they look like. */
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * The rest of the design system, ported from the original site's
+ * `src/styles/tokens.css`.
+ *
+ * Deliberately a plain `:root` block rather than `@theme`: none of these should
+ * generate a utility class. The fluid steps are consumed by the component
+ * classes below and by nothing else, and a `text-step-3` utility living
+ * alongside Tailwind's own `text-*` scale would be two answers to one question.
+ *
+ * THE BRAND COLOURS ARE LITERALS, and this is the third and last place in the
+ * project that holds one (after `theme.css` and `boot.generated.ts`). They are
+ * the farm's constant palette from `BRAND` in `src/lib/theme/palettes.ts`, which
+ * a stylesheet cannot import. They do not move with the hour, which is exactly
+ * why they can be frozen: the hero's land shapes and the logo are the farm's own
+ * colours, not the light falling on it. Written as space-separated `rgb()`
+ * rather than hex so the project's "no hex outside palettes.ts" lint rule stays
+ * meaningful. IF YOU CHANGE `BRAND`, CHANGE THESE.
+ */
+:root {
+  --soil: rgb(59 47 42); /* #3b2f2a */
+  --paddy: rgb(107 122 58); /* #6b7a3a */
+  --turmeric: rgb(200 135 30); /* #c8871e */
+  --mist: rgb(237 231 217); /* #ede7d9 */
+  --tank-blue: rgb(62 92 99); /* #3e5c63 */
+  --laterite: rgb(156 74 47); /* #9c4a2f */
+  --paddy-dark: rgb(85 98 47); /* #55622f */
+
+  /* Fluid type scale, ported verbatim. */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.94rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.55rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3.3rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.5vw, 5rem);
+  --step-5: clamp(3rem, 1.8rem + 6vw, 7.5rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --tracking-wide: 0.18em;
+  --tracking-wider: 0.28em;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+
+  /*
+   * The two largest steps are the only deviation from the original scale, and it
+   * is a responsiveness fix rather than a redesign. The original's flat 6rem and
+   * 9rem section padding put a third of a short phone viewport into empty
+   * margin. These clamps land on the original values at desktop widths, so the
+   * screenshots still match, and shrink to something walkable below that.
+   */
+  --space-2xl: clamp(3.25rem, 8vw, 6rem);
+  --space-3xl: clamp(4.5rem, 11vw, 9rem);
+
+  --measure: 68ch;
+  --page-max: 1320px;
+  --gutter: clamp(1.2rem, 5vw, 4rem);
+  --radius-s: 4px;
+  --radius-m: 10px;
+  --radius-l: 20px;
+
+  --ease-land: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.25s;
+  --dur-mid: 0.55s;
+  --dur-slow: 1s;
+
+  /*
+   * Shadows are soil at low alpha in every phase. A shadow is an absence of
+   * light rather than a colour the palette gets a say in, and a shadow that
+   * changed hue with the hour would read as the card moving, not the sun.
+   */
+  --shadow-soft: 0 1px 2px rgb(59 47 42 / 6%), 0 8px 30px rgb(59 47 42 / 10%);
+  --shadow-lift: 0 2px 6px rgb(59 47 42 / 10%), 0 20px 60px rgb(59 47 42 / 18%);
+
+  --z-sky: -2;
+  --z-grain: 9;
+  --z-nav: 40;
+  --z-tod: 45;
+  --z-modal: 60;
+
+  /*
+   * How much room the fixed time control needs at the bottom of the viewport.
+   * Applied as body padding so no content is ever permanently covered, and read
+   * again by the hero so its copy clears the dial rather than sitting behind it.
+   */
+  --tod-clearance: clamp(4.5rem, 10vw, 6rem);
+}
+
+@layer base {
+  /*
+   * `<html>` is where the boot script and then the rAF loop write the tokens, so
+   * setting ink here means the colour is applied at the element that owns it and
+   * there is no frame where a child has adopted a new palette and its parent has
+   * not. The background is a floor only: `SkyLayer` covers it completely, and it
+   * is here so that a failure to mount the sky leaves a readable page rather
+   * than a white one.
+   */
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* No background here on purpose. See the header note: the sky is the page. */
+    min-height: 100dvh;
+    padding-bottom: var(--tod-clearance);
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizelegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  /*
+   * A measure on every paragraph, as the original had. Over-long lines are the
+   * single most common readability failure on a wide screen and this is the
+   * cheapest possible fix. Anything that needs to be wider (a card, a grid cell)
+   * overrides it locally.
+   */
+  p {
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  img,
+  picture,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /*
+   * A visible focus ring in the brand accent, everywhere, with no way for a
+   * component to opt out by accident. The fill and not the text accent: a ring is
+   * a shape, so the 3:1 non-text threshold applies and the brand colour clears it
+   * against every paper in the set. The offset is what keeps it legible on top of
+   * a panorama.
+   */
+  :focus-visible {
+    outline: 2.5px solid var(--accent-fill);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-fill);
+    color: var(--accent-text);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* The page gutter. Every section's content sits inside one of these. */
+  .shell {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    position: relative;
+    padding-block: var(--space-3xl);
+  }
+
+  .section--tight {
+    padding-block: var(--space-2xl);
+  }
+
+  /*
+   * The first block on any route that is not the home page.
+   *
+   * `Nav` is `position: fixed`, so without this the page title sits underneath
+   * it at narrow widths, where `--space-3xl` bottoms out at 4.5rem and the bar is
+   * 4.75rem tall. `--fs-nav-h` is published on `:root` by `Nav` itself for
+   * exactly this; the fallback covers the case where a header is rendered in
+   * isolation (a test, an error boundary that mounted before the nav did).
+   *
+   * The home page does not use it: its hero is full height and the bar is meant
+   * to float over the sky.
+   */
+  .page-head {
+    position: relative;
+    padding-block-start: calc(var(--fs-nav-h, 4.75rem) + var(--space-2xl));
+    padding-block-end: var(--space-2xl);
+  }
+
+  /*
+   * The small uppercase mono label that opens a block. `--accent`, not
+   * `--accent-fill`: this is text at roughly 14px, so it needs the 4.5:1 value.
+   */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /*
+   * There is no `.skip-link` here. `Nav` renders the skip link to `#main` and
+   * ships its own `.fs-skip` styles with it, which is the right place for it:
+   * the skip link has to be the first focusable element in the document and the
+   * nav is the first thing in the body. A second one declared here would be a
+   * second tab stop saying the same thing.
+   *
+   * The three rules below are the SECOND HALF of the bilingual section marker:
+   * the English code over its Kannada. `components/ui/SectionMarker` owns the
+   * marker itself and ships its own styles, but `SeasonTimeline` needs the same
+   * code/Kannada pair over each of its four steps, where a section marker would
+   * be structurally wrong (those are list items in an ordered list, not section
+   * openers). Keeping the pair as classes is what stops the two drifting apart
+   * into two slightly different letterspacings.
+   */
+  .section-marker__labels {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    font-family: var(--font-mono);
+  }
+
+  .section-marker__code {
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-marker__kannada {
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+  }
+
+  /* Headings, in the three sizes the pages actually use. */
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    max-width: 46ch;
+    margin-top: var(--space-m);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    color: var(--ink);
+    opacity: 0.86;
+  }
+
+  /*
+   * Buttons, and links that look like buttons, ported from the original's
+   * `.land-hero__cta`. Filled uses `--accent-fill` with `--accent-text` on it,
+   * which is the exact pair the contrast gate asserts at 4.5 in every phase.
+   */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    padding: var(--space-xs) var(--space-l);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-l);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease-land),
+      box-shadow var(--dur-fast) var(--ease-land);
+  }
+
+  .btn--solid {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--accent-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn--solid:hover {
+    box-shadow: var(--shadow-lift);
+  }
+
+  @media (width <= 560px) {
+    .btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  /*
+   * A surface that carries text. `--paper-raised` rather than `--paper` so a card
+   * reads as lifted off the sky, plus a hairline because at noon the two papers
+   * are close enough that the shadow alone does not describe the edge.
+   */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-m);
+    background: var(--paper-raised);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card p {
+    max-width: none;
+  }
+
+  /*
+   * The badge on any value nobody has confirmed.
+   *
+   * It is visible, on the live page, on purpose. `content/facts.ts` exists
+   * because the previous rebuild shipped invented facts that read exactly like
+   * real ones, and the correction to that is not a code comment: it is the owner
+   * opening their own site and seeing precisely which sentences are still waiting
+   * on them. `--laterite` because it is the one brand colour that means "look at
+   * this", and it is only ever a border and a letterspaced label here, never body
+   * text, so the 3:1 non-text threshold is the one that applies.
+   */
+  .provisional {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    padding: 0.1em 0.5em;
+    border: 1px dashed var(--laterite);
+    border-radius: var(--radius-s);
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--laterite);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  /*
+   * A row of equal cards. `min(100%, 17rem)` rather than a bare `17rem` is what
+   * keeps this from overflowing at 360px: `auto-fit` with a fixed minimum cannot
+   * go narrower than that minimum, and 17rem plus the gutter does not fit.
+   */
+  .card-grid {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin-top: var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+}
+
+/*
+ * Reduced motion.
+ *
+ * This kills author transitions and animations across the whole document. It
+ * does NOT stop the day cycle, which is not decoration but the state of the
+ * page: `store.isReducedMotion()` handles that side by snapping to phase anchors
+ * instead of ramping between them, so a visitor who asked for less movement
+ * still gets all four palettes, as four steps rather than a slide.
+ *
+ * 0.01ms rather than 0s so that `transitionend` and `animationend` still fire and
+ * any component waiting on one does not hang forever.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-delay: -1ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* A transform is not a transition, so the block above does not reach it. */
+  .btn:hover {
+    transform: none;
+  }
 }

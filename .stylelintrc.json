@@ -1,0 +1,91 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "at-rule-no-unknown": null,
+    "declaration-property-value-no-unknown": null,
+    "custom-property-pattern": null,
+    "comment-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "import-notation": "string",
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreKeywords": [
+          "/^[A-Z]/"
+        ]
+      }
+    ],
+    "custom-property-empty-line-before": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": [
+          "text-size-adjust",
+          "-webkit-text-size-adjust"
+        ]
+      }
+    ],
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Class names are BEM, as the original site's were: block, block__element, block--modifier."
+      }
+    ],
+    "color-no-hex": [
+      true,
+      {
+        "message": "Colours live in src/lib/theme/palettes.ts. Use a var(--ink) style token or a mapped Tailwind utility so the value changes with the hour."
+      }
+    ],
+    "declaration-property-value-allowed-list": {
+      "color": [
+        "/^var\\(--/",
+        "currentColor",
+        "inherit",
+        "transparent"
+      ],
+      "background-color": [
+        "/^var\\(--/",
+        "/^color-mix\\(/",
+        "inherit",
+        "transparent"
+      ],
+      "border-color": [
+        "/^var\\(--/",
+        "/^color-mix\\(/",
+        "currentColor",
+        "inherit",
+        "transparent"
+      ],
+      "fill": [
+        "/^var\\(--/",
+        "currentColor",
+        "none",
+        "transparent"
+      ],
+      "stroke": [
+        "/^var\\(--/",
+        "currentColor",
+        "none",
+        "transparent"
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/app/theme.css"
+      ],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-allowed-list": null,
+        "color-function-alias-notation": null,
+        "color-function-notation": null,
+        "alpha-value-notation": null
+      }
+    }
+  ]
+}

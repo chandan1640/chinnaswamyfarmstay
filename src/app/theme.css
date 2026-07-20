@@ -1,0 +1,149 @@
+/*
+ * Registration of the fourteen theme custom properties.
+ *
+ * Two things happen in this file and nothing else.
+ *
+ * 1. Every token in `COLOR_TOKENS` is declared with `@property` and
+ *    `syntax: "<color>"`. An unregistered custom property is an untyped token
+ *    string: the browser cannot validate it and has no notion of what it should
+ *    be before anyone assigns to it. Registering them as colours is what makes
+ *    `initial-value` meaningful, which in turn means the very first frame of the
+ *    document is already a complete, readable dawn palette rather than fourteen
+ *    empty strings resolving to `unset`. That matters in the window before the
+ *    inline boot script has run, and on any browser where that script fails.
+ *
+ *    `--light-warm`, `--light-cool` and `--scrim` are `rgba()` values. That is
+ *    fine: `<color>` accepts any valid CSS colour, alpha included.
+ *
+ * 2. `initial-value` is the DAWN anchor from `src/lib/theme/palettes.ts`, copied
+ *    verbatim. This file and `boot.generated.ts` are the only two places in the
+ *    project outside `palettes.ts` allowed to contain a colour literal, because
+ *    `@property` requires `initial-value` to be a value parseable at stylesheet
+ *    parse time and `var()` is not permitted there by spec.
+ *
+ *    Dawn is the right anchor because dawn is `PHASES[0]`: it is what
+ *    `getServerPhaseSnapshot()` returns, what the root layout ships as
+ *    `data-phase`, and what the boot script falls back to when it finds no
+ *    stored cycle. All four agreeing is what stops the first paint flashing a
+ *    different hour than the second.
+ *
+ *    IF YOU CHANGE `PALETTES.dawn`, CHANGE THIS FILE. `theme-css.test.ts`
+ *    compares every value here against `PALETTES.dawn` as a parsed colour and
+ *    fails on drift, so the check exists; it is just not a build step.
+ *
+ * Not every token maps onto a Tailwind utility. The three sky stops, the two
+ * light washes and the scrim are consumed directly as `var(--sky-top)` and
+ * friends by `SkyLayer` and the panorama chrome, because a sky gradient stop is
+ * not a background colour anybody would want a `bg-` utility for.
+ */
+
+@property --sky-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5f6f86;
+}
+
+@property --sky-mid {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c69b6d;
+}
+
+@property --sky-bottom {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f0d9b8;
+}
+
+@property --light-warm {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(200, 135, 30, 0.18);
+}
+
+@property --light-cool {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(62, 92, 99, 0.14);
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3b2f2a;
+}
+
+@property --ink-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6a5850;
+}
+
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4ecdd;
+}
+
+@property --paper-raised {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbf5ea;
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #825814;
+}
+
+@property --accent-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c8871e;
+}
+
+@property --accent-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2c231f;
+}
+
+@property --hairline {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d9cbb4;
+}
+
+@property --scrim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(28, 20, 14, 0.72);
+}
+
+/*
+ * THERE IS EXACTLY ONE INTERPOLATOR IN THIS SYSTEM, and it is the
+ * requestAnimationFrame loop in `src/lib/theme/store.ts`. It computes the OKLab
+ * blend itself and writes the result to these fourteen properties every frame.
+ *
+ * Registering the properties above has a side effect: they are now animatable.
+ * So a stray `transition: all` anywhere up the tree would start a second
+ * interpolator on top of the first, and two interpolators chasing each other do
+ * not average out. The CSS one is always aiming at where the JS one was N
+ * milliseconds ago, so the visible palette trails the real cycle by roughly a
+ * fifth of a phase, permanently. Worse, the inversion veil's opacity is written
+ * by the same loop but is not a registered custom property, so it does not lag,
+ * and it desynchronises from the colour swap it exists to hide.
+ *
+ * Naming the properties explicitly with a zero duration states the intent and
+ * neutralises an inherited shorthand. The `transition` shorthand is deliberately
+ * not used here: it resets `transition-duration`, so it could smuggle a non-zero
+ * value back in past the explicit declaration below.
+ */
+:root {
+  transition-property:
+    --sky-top, --sky-mid, --sky-bottom, --light-warm, --light-cool, --ink,
+    --ink-muted, --paper, --paper-raised, --accent, --accent-fill, --accent-text,
+    --hairline, --scrim;
+  transition-duration: 0ms;
+}

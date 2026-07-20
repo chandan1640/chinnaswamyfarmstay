@@ -4,11 +4,24 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run verify:panos && npm run gen:boot -- --check && npm run check:tokens",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "check": "tsc --noEmit && npm run lint && npm run lint:css && npm run check:tokens && npm run test:run",
+    "gen:boot": "node scripts/build-boot-theme.mjs",
+    "gen:panos": "node scripts/generate-placeholder-panoramas.mjs",
+    "verify:panos": "node scripts/verify-panoramas.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "facts": "node scripts/list-placeholders.mjs"
   },
   "dependencies": {
+    "@photo-sphere-viewer/core": "5.14.3",
+    "@photo-sphere-viewer/markers-plugin": "5.14.3",
+    "@photo-sphere-viewer/virtual-tour-plugin": "5.14.3",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4"
@@ -18,9 +31,15 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "schema-dts": "^2.0.0",
+    "sharp": "^0.35.3",
+    "stylelint": "^17.14.0",
+    "stylelint-config-standard": "^40.0.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }
