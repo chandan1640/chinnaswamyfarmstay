@@ -58,7 +58,7 @@
 @property --light-warm {
   syntax: "<color>";
   inherits: true;
-  initial-value: rgba(200, 135, 30, 0.18);
+  initial-value: rgba(166, 124, 51, 0.18);
 }
 
 @property --light-cool {
@@ -70,7 +70,7 @@
 @property --ink {
   syntax: "<color>";
   inherits: true;
-  initial-value: #3b2f2a;
+  initial-value: #3a2e26;
 }
 
 @property --ink-muted {
@@ -94,19 +94,19 @@
 @property --accent {
   syntax: "<color>";
   inherits: true;
-  initial-value: #825814;
+  initial-value: #876428;
 }
 
 @property --accent-fill {
   syntax: "<color>";
   inherits: true;
-  initial-value: #c8871e;
+  initial-value: #a67c33;
 }
 
 @property --accent-text {
   syntax: "<color>";
   inherits: true;
-  initial-value: #2c231f;
+  initial-value: #150f0a;
 }
 
 @property --hairline {

@@ -1,36 +1,20 @@
 /**
- * The wordmark, and the small drawn mark that sits to its left.
+ * The wordmark, and the badge mark that sits to its left.
  *
- * Ported from the original site's `brand/Logo.tsx`. The mark is a sun rising
- * behind a stand of paddy: one filled semicircle, a horizon rule, and five
- * strokes for the stalks and their ears. It is drawn as inline SVG rather than
- * shipped as a file for one reason that matters here: it has to recolour with
- * the hour. A `.svg` in an `<img>` cannot see `--accent-fill`, so at night it
- * would sit at its dawn colour while the rest of the page moved.
- *
- * WHY THIS IS A SERVER COMPONENT. The original read `useTimeOfDay()` only to put
- * a `data-phase` attribute on the SVG that no rule ever used. Everything the mark
- * needs is already in the cascade: the sun takes `var(--accent-fill)`, the
- * wordmark takes `currentColor` (which is the ambient ink), and the one
- * phase-conditional rule keys off `html[data-phase]`, written by the boot script
- * before first paint. So the logo costs no client JavaScript and appears in the
- * server HTML, which matters when it is the first thing in the nav on every page.
- *
- * The stalks are brand paddy green rather than `currentColor`, because paddy is
- * what the mark is a picture of. Night is the exception: `#6b7a3a` on the night
- * paper measures about 2.4:1 and the mark turns into a smudge, so on that one
- * phase the strokes fall back to the ink. The literal is interpolated out of
- * `palettes.ts` rather than typed here, so the brand green is still defined in
- * exactly one place.
+ * The mark is `public/logo.png`, the farm's own badge art (an A-frame cabin
+ * among pines, arched like an enamel travel patch). It is a raster photo of a
+ * fixed design, not a themeable drawing, so unlike the sun-and-paddy glyph it
+ * replaced it does not recolour with the hour — its ink is baked into the
+ * badge itself.
  *
  * ACCESSIBLE NAMING. The `full` variant renders the property's name as real
- * text and hides the SVG, because a text node beats any `<title>` element: it is
- * selectable, translatable, and needs no `useId`. The `mark` variant has no text
- * beside it, so there the SVG carries `role="img"` and an `aria-label`. A parent
- * that labels itself (the nav brand link does) overrides both.
+ * text and hides the image, because a text node beats alt text: it is
+ * selectable, translatable, and needs no `useId`. The `mark` variant has no
+ * text beside it, so there the image carries an `alt` naming the property. A
+ * parent that labels itself (the nav brand link does) overrides both.
  */
 
-import { BRAND } from '@/lib/theme/palettes';
+import Image from 'next/image';
 import { SITE } from '@/content/site';
 
 const LOGO_CSS = `
@@ -45,33 +29,14 @@ const LOGO_CSS = `
 .fs-logo__mark {
   display: block;
   flex: none;
-  overflow: visible;
-}
-
-.fs-logo__sun { fill: var(--accent-fill); stroke: none; }
-
-.fs-logo__horizon,
-.fs-logo__stalks path {
-  fill: none;
-  stroke: ${BRAND.paddy};
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.fs-logo__stalks path { fill: ${BRAND.paddy}; fill-opacity: 0.18; }
-
-/* See the note above: brand paddy is illegible on the one inverted phase. */
-html[data-phase="night"] .fs-logo__horizon,
-html[data-phase="night"] .fs-logo__stalks path {
-  stroke: currentColor;
-  fill: currentColor;
+  border-radius: 20%;
+  object-fit: cover;
 }
 
 /*
  * The wordmark is sized off the mark so that one \`size\` prop scales the pair
- * together. 0.52 is the ratio the original used and it is what the screenshots
- * show: the cap height of the wordmark lands just under the top of the sun.
+ * together. 0.52 is the ratio the original used and keeps the wordmark's cap
+ * height comfortably under the badge's height.
  */
 .fs-logo__wordmark {
   font-family: var(--font-display, Georgia), Georgia, "Times New Roman", serif;
@@ -88,7 +53,7 @@ html[data-phase="night"] .fs-logo__stalks path {
 `;
 
 export type LogoProps = {
-  /** `full` is mark plus wordmark. `mark` is the sun and paddy on their own. */
+  /** `full` is mark plus wordmark. `mark` is the badge on its own. */
   variant?: 'full' | 'mark';
   /** Side of the square mark, in px. The wordmark scales from it. */
   size?: number;
@@ -99,27 +64,15 @@ export default function Logo({ variant = 'full', size = 40, className = '' }: Lo
   const isMarkOnly = variant === 'mark';
 
   const mark = (
-    <svg
+    <Image
       className="fs-logo__mark"
-      viewBox="0 0 48 48"
+      src="/logo.png"
       width={size}
       height={size}
-      focusable="false"
+      alt={isMarkOnly ? SITE.name : ''}
       /* Decorative next to the wordmark; the picture when it stands alone. */
-      {...(isMarkOnly
-        ? { role: 'img' as const, 'aria-label': SITE.name }
-        : { 'aria-hidden': true })}
-    >
-      <path className="fs-logo__sun" d="M9 34a15 15 0 0 1 30 0Z" />
-      <line className="fs-logo__horizon" x1="6" y1="34" x2="42" y2="34" />
-      <g className="fs-logo__stalks">
-        <path d="M24 34V11" />
-        <path d="M24 15c-3-1-5-3-5.5-5.5C21 10 23 12 24 15Z" />
-        <path d="M24 15c3-1 5-3 5.5-5.5C27 10 25 12 24 15Z" />
-        <path d="M18 34c-1-4-3-6-6-7 1 4 3 6 6 7Z" />
-        <path d="M30 34c1-4 3-6 6-7-1 4-3 6-6 7Z" />
-      </g>
-    </svg>
+      aria-hidden={isMarkOnly ? undefined : true}
+    />
   );
 
   return (

@@ -20,7 +20,7 @@
  *
  * STEP 4'S `inline` KEYWORD IS REQUIRED AND IS NOT A STYLE PREFERENCE. A plain
  * `@theme` block resolves each value once, at build time, and bakes the result
- * into the utility: `.text-ink { color: #3b2f2a }`, frozen at dawn forever.
+ * into the utility: `.text-ink { color: #3a2e26 }`, frozen at dawn forever.
  * `@theme inline` emits the reference instead: `.text-ink { color: var(--ink) }`.
  * Since the rAF loop in `lib/theme/store.ts` rewrites `--ink` on `<html>` sixty
  * times a second, that indirection is the entire mechanism by which the site
@@ -119,13 +119,13 @@
  * meaningful. IF YOU CHANGE `BRAND`, CHANGE THESE.
  */
 :root {
-  --soil: rgb(59 47 42); /* #3b2f2a */
-  --paddy: rgb(107 122 58); /* #6b7a3a */
-  --turmeric: rgb(200 135 30); /* #c8871e */
+  --soil: rgb(58 46 38); /* #3a2e26 */
+  --paddy: rgb(63 106 58); /* #3f6a3a */
+  --turmeric: rgb(166 124 51); /* #a67c33 */
   --mist: rgb(237 231 217); /* #ede7d9 */
   --tank-blue: rgb(62 92 99); /* #3e5c63 */
   --laterite: rgb(156 74 47); /* #9c4a2f */
-  --paddy-dark: rgb(85 98 47); /* #55622f */
+  --paddy-dark: rgb(49 85 45); /* #31552d */
 
   /* Fluid type scale, ported verbatim. */
   --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.94rem);

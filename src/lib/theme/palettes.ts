@@ -16,18 +16,26 @@
  *   PHASE tokens change. The three sky stops, the two light washes, and the
  *   ink/paper pair are re-set on `:root` whenever the hour changes.
  *
- * Two deliberate departures from the original, both accessibility fixes that
- * the contrast gate in `palettes.test.ts` catches automatically:
+ * Brand palette rebased on the "Chinnaswamy Wooden Retreats" badge mark
+ * (`public/Chinnaswamy Wooden Retreats - 1.PNG`): its dark bark brown, forest
+ * green and muted harvest gold replaced the previous soil / paddy / turmeric
+ * anchors. `mist`, `tankBlue` and `laterite` are untouched — the mark has no
+ * blue or red in it.
  *
- *   `accent` is not raw turmeric on the light phases. Brand turmeric `#c8871e`
- *   measures 2.18 to 2.58 against the three light papers, so the original's
- *   turmeric eyebrows and small labels were failing AA badly. `#825814` is the
- *   same hue darkened until it clears 4.5 (5.33 / 5.08 / 4.52). On the night
- *   paper the brand value already clears at 5.2, so night keeps it.
+ * Two deliberate departures from the raw badge colours, both accessibility
+ * fixes that the contrast gate in `palettes.test.ts` catches automatically:
  *
- *   `accentText` is `#2c231f`, not soil. Soil on a turmeric fill measures 4.27,
- *   which fails AA for the button labels it was being used for. This clears at
- *   5.08 and is visually indistinguishable at label sizes.
+ *   `accent` is not raw turmeric on any phase. Brand turmeric `#a67c33`
+ *   measures 2.73 to 3.22 against the three light papers and 4.19 against the
+ *   night paper, so used directly it fails AA everywhere. On the light phases
+ *   it is the same hue darkened until it clears 4.5 (4.61 / 4.60 / 4.57 on
+ *   dawn / noon / dusk). Night inverts the fix: paper is dark there, so the
+ *   hue is lightened instead, to `#b18b4e` (5.04 against paper, 4.55 against
+ *   the tighter `paperRaised` floor).
+ *
+ *   `accentText` is `#150f0a`, not soil. Soil on a turmeric fill measures
+ *   3.47, which fails AA for the button labels it was being used for. This
+ *   clears at 5.03 and is visually indistinguishable from soil at label sizes.
  *
  * Raw `turmeric` is still exported and still used for fills, rules and display
  * type, where the 3:1 large-text threshold applies and it passes comfortably.
@@ -62,11 +70,11 @@ export const LUMINANCE_CLASS: Record<Phase, 'light' | 'dark'> = {
  */
 export const BRAND = {
   /** Deep earth. The default ink on every light phase. */
-  soil: '#3b2f2a',
+  soil: '#3a2e26',
   /** Rice green. Fields, and the land shapes in the hero. */
-  paddy: '#6b7a3a',
+  paddy: '#3f6a3a',
   /** Harvest gold. Calls to action, rules, and the display accent. */
-  turmeric: '#c8871e',
+  turmeric: '#a67c33',
   /** Morning haze. The lightest paper. */
   mist: '#ede7d9',
   /** Irrigation teal. The cool accent, and the far water. */
@@ -110,15 +118,15 @@ export const PALETTES: Record<Phase, PaletteSpec> = {
     skyTop: '#5f6f86',
     skyMid: '#c69b6d',
     skyBottom: '#f0d9b8',
-    lightWarm: 'rgba(200, 135, 30, 0.18)',
+    lightWarm: 'rgba(166, 124, 51, 0.18)',
     lightCool: 'rgba(62, 92, 99, 0.14)',
-    ink: '#3b2f2a',
+    ink: '#3a2e26',
     inkMuted: '#6a5850',
     paper: '#f4ecdd',
     paperRaised: '#fbf5ea',
-    accent: '#825814',
-    accentFill: '#c8871e',
-    accentText: '#2c231f',
+    accent: '#876428',
+    accentFill: '#a67c33',
+    accentText: '#150f0a',
     hairline: '#d9cbb4',
     scrim: 'rgba(28, 20, 14, 0.72)',
   },
@@ -131,15 +139,15 @@ export const PALETTES: Record<Phase, PaletteSpec> = {
     skyTop: '#8fb2c4',
     skyMid: '#c8d6cf',
     skyBottom: '#ede7d9',
-    lightWarm: 'rgba(200, 135, 30, 0.05)',
+    lightWarm: 'rgba(166, 124, 51, 0.05)',
     lightCool: 'rgba(62, 92, 99, 0.04)',
-    ink: '#3b2f2a',
+    ink: '#3a2e26',
     inkMuted: '#665750',
     paper: '#ede7d9',
     paperRaised: '#f8f4ea',
-    accent: '#825814',
-    accentFill: '#c8871e',
-    accentText: '#2c231f',
+    accent: '#836126',
+    accentFill: '#a67c33',
+    accentText: '#150f0a',
     hairline: '#d2c8b4',
     scrim: 'rgba(24, 26, 20, 0.72)',
   },
@@ -151,16 +159,16 @@ export const PALETTES: Record<Phase, PaletteSpec> = {
     colorScheme: 'light',
     skyTop: '#3a3550',
     skyMid: '#9c4a2f',
-    skyBottom: '#c8871e',
-    lightWarm: 'rgba(200, 135, 30, 0.24)',
+    skyBottom: '#a67c33',
+    lightWarm: 'rgba(166, 124, 51, 0.24)',
     lightCool: 'rgba(62, 92, 99, 0.2)',
     ink: '#2c231f',
     inkMuted: '#5d4a3f',
     paper: '#e8d9c4',
     paperRaised: '#f2e7d6',
-    accent: '#825814',
-    accentFill: '#c8871e',
-    accentText: '#2c231f',
+    accent: '#7a5a23',
+    accentFill: '#a67c33',
+    accentText: '#150f0a',
     hairline: '#cbb99e',
     scrim: 'rgba(30, 16, 8, 0.7)',
   },
@@ -176,16 +184,18 @@ export const PALETTES: Record<Phase, PaletteSpec> = {
     skyTop: '#141a26',
     skyMid: '#25303a',
     skyBottom: '#3e5c63',
-    lightWarm: 'rgba(200, 135, 30, 0.1)',
+    lightWarm: 'rgba(166, 124, 51, 0.1)',
     lightCool: 'rgba(62, 92, 99, 0.28)',
     ink: '#ece4d3',
     inkMuted: '#a99f8d',
     paper: '#1c232b',
     paperRaised: '#232b34',
-    // Brand turmeric already clears 4.5 against this paper, so night keeps it.
-    accent: '#c8871e',
-    accentFill: '#c8871e',
-    accentText: '#2c231f',
+    // Raw turmeric measures 4.19 against this paper, just under AA, so night
+    // gets its own lightened variant rather than keeping the brand value.
+    // Lightened to clear paperRaised too (the tighter of the two floors).
+    accent: '#b18b4e',
+    accentFill: '#a67c33',
+    accentText: '#150f0a',
     hairline: '#3a4552',
     scrim: 'rgba(6, 10, 16, 0.74)',
   },
