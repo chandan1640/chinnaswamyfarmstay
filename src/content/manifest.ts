@@ -301,9 +301,9 @@ export const visitCopy = {
     'Whether a taxi can reach the gate, and whether you can arrange a pickup, is to be confirmed.',
     'Confirm: can a cab drive to the gate in the monsoon? Do you arrange pickups, and from where?',
   ),
-  checkIn: placeholder(
-    'Check-in and check-out times to be confirmed',
-    'Supply check-in and check-out times, or confirm that the times listed on Airbnb are the ones to publish.',
+  checkIn: verified(
+    'Check-in after 12:00 PM, check-out before 11:00 AM. Self check-in, with a lockbox.',
+    LISTING_SOURCE,
   ),
 } as const;
 
@@ -336,15 +336,15 @@ export const faqs: Faq[] = [
   {
     q: 'How many people does it sleep?',
     a: verified(
-      'The house has one bedroom and one bathroom, and the listing describes it as small and cosy. The maximum party size is set on Airbnb.',
+      'Up to four guests, in one bedroom and one bathroom: a king bed, a sofa bed and two floor mattresses. The listing describes it as small and cosy, and it means it.',
       LISTING_SOURCE,
     ),
   },
   {
     q: 'Is it suitable for children and elders?',
     a: placeholder(
-      'This is not confirmed yet, so we are not going to guess. Ask before you book.',
-      'Confirm the access honestly: are there steps between the parking and the door, and between the door and the bathroom? Is the pool fenced or otherwise made safe around small children? A wrong answer here is somebody stranded on arrival.',
+      'There are no steps from the parking to the door, and none inside the house. Whether the pool is fenced or otherwise made safe around small children is still to be confirmed; ask before you book.',
+      'Steps were owner-confirmed absent on 2026-07-22. Still to confirm: is the pool fenced or otherwise made safe around small children? A wrong answer here is somebody stranded on arrival.',
     ),
   },
   {
@@ -357,8 +357,8 @@ export const faqs: Faq[] = [
   {
     q: 'Are meals provided?',
     a: placeholder(
-      'Whether food is provided, and of what kind, is still to be confirmed.',
-      'Confirm: is there a cook, are meals included or ordered, and what happens about dietary requirements? The listing mentions a kitchen, so at minimum say whether guests cook for themselves.',
+      'There is a kitchen in the house, so you can cook for yourselves. Whether meals can be arranged is still to be confirmed; ask before you book.',
+      'The kitchen is confirmed by the listing. Confirm whether a cook or arranged meals are available, and what happens about dietary requirements.',
     ),
   },
   {

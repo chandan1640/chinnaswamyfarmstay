@@ -65,8 +65,18 @@ export const HOUSES: Record<HouseId, HouseContent> = {
     ],
     facts: [
       { label: 'Size', value: verified('One bedroom, one bathroom', LISTING_SOURCE) },
+      {
+        label: 'Sleeps',
+        value: verified('Up to 4 guests: a king bed, a sofa bed and two floor mattresses', LISTING_SOURCE),
+      },
+      { label: 'Host', value: verified('Srinath', LISTING_SOURCE) },
       { label: 'Entrance', value: verified('Private entrance', LISTING_SOURCE) },
       { label: 'Kitchen', value: verified('Yes, in the house', LISTING_SOURCE) },
+      { label: 'Workspace', value: verified('Dedicated workspace', LISTING_SOURCE) },
+      {
+        label: 'Parking',
+        value: verified('Free parking; the listing marks accessible parking', LISTING_SOURCE),
+      },
       { label: 'Cooling', value: verified('Air conditioned', LISTING_SOURCE) },
       { label: 'Fireplace', value: verified('Yes', LISTING_SOURCE) },
       { label: 'Pool', value: verified('Infinity pool', LISTING_SOURCE) },
@@ -76,9 +86,9 @@ export const HOUSES: Record<HouseId, HouseContent> = {
       { label: 'Guest rating', value: verified('About 4.89 from about 47 reviews', LISTING_SOURCE) },
       {
         label: 'Step-free access',
-        value: placeholder(
-          'To be confirmed',
-          'Confirm the access, step by step: parking to door, door to bedroom, bedroom to bathroom. Publishing "step free" wrongly means a wheelchair user arrives at a step they were told was not there.',
+        value: verified(
+          'Step free: no steps from the parking to the door, and none inside the house',
+          'Owner-confirmed 2026-07-22.',
         ),
       },
       {
@@ -94,15 +104,13 @@ export const HOUSES: Record<HouseId, HouseContent> = {
       },
       {
         label: 'Meals',
+        // The kitchen is confirmed; whether anyone cooks for you is not.
         value: placeholder(
-          'To be confirmed',
-          'Confirm whether meals are cooked for guests, ordered in, or left to the guest and the kitchen.',
+          'Self-catering kitchen in the house; whether meals can be arranged is to be confirmed',
+          'The listing confirms a kitchen and says nothing about meals. Confirm whether a cook or arranged meals are available on request.',
         ),
       },
-      {
-        label: 'Wi-Fi',
-        value: placeholder('To be confirmed', 'Confirm whether there is Wi-Fi, and honestly, whether the mobile signal is any good.'),
-      },
+      { label: 'Wi-Fi', value: verified('Yes', LISTING_SOURCE) },
     ],
     /** The four confirmed-feature viewpoints. See `content/panoramas`. */
     panoramaNodeIds: ['pond', 'tank-outside', 'tank-inside', 'pool'],

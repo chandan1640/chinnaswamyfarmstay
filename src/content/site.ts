@@ -115,25 +115,26 @@ export const SITE = {
 /**
  * How to reach the farm and the people who run it.
  *
- * Every field is a placeholder, and that is the honest state of this project:
- * nobody has been told the postal address, and the phone number in the recovered
- * snapshot was `+91 90000 00000`, which is what a demo file uses when it has
- * none either. Do not fill the coordinates in from the Airbnb map pin: Airbnb
- * deliberately offsets the pin of an unbooked listing by a few hundred metres,
- * so that number is known to be wrong before you copy it.
+ * The address and phone number were owner-confirmed on 2026-07-21, cross-checked
+ * against independent third-party listings (Lodging World, Justdial, Tripadvisor,
+ * Trippflix) that converge on the same locality and pin code. Coordinates are
+ * still a placeholder: those listings' plus-code / map-pin data is exactly the
+ * kind of secondhand location guess this file elsewhere warns against, and the
+ * standing instruction remains to read the gate's coordinates off a phone
+ * physically standing there, not derive them from a directory listing.
  */
 export const CONTACT = {
-  addressLines: placeholder(
-    ['Chinnaswamy Farm Stay', 'Postal address to be confirmed', 'Karnataka, India'],
-    'Supply the full postal address, including the pin code.',
+  addressLines: verified(
+    ['Chinnaswamy Farm Stay', 'B. Hosahalli, Sarjapura', 'Bengaluru, Karnataka 562125'],
+    'Owner-confirmed 2026-07-21; cross-referenced against Lodging World, Justdial, Tripadvisor and Trippflix listings.',
   ),
   coordinates: placeholder(
     'Map location to be confirmed',
     'Supply the gate coordinates, read off a phone standing at the gate. Do not take them from the Airbnb pin, which is deliberately offset.',
   ),
-  phone: placeholder(
-    'Phone number to be confirmed',
-    'Supply the phone number guests should call, in international format.',
+  phone: verified(
+    '+91 94481 79881',
+    'Owner-confirmed 2026-07-21; matches the number listed on Lodging World.',
   ),
   whatsapp: placeholder(
     'WhatsApp number to be confirmed',
