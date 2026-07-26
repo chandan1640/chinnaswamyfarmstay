@@ -27,7 +27,6 @@ import Link from 'next/link';
 
 import PanoramaPoster from '@/components/panorama/PanoramaPoster';
 import SectionMarker from '@/components/ui/SectionMarker';
-import { FactText } from '@/components/sections/Fact';
 import { PANO_NODES } from '@/content/panoramas';
 import { sectionMarkers, tourTeaser } from '@/content/manifest';
 
@@ -55,12 +54,10 @@ export default function TourTeaser() {
       <div className="mt-[var(--space-xl)] grid items-center gap-[var(--space-xl)] lg:grid-cols-[1fr_1.05fr]">
         <div>
           <h2 id="tour-teaser-heading" className="section-title">
-            <FactText fact={tourTeaser.heading} />
+            {tourTeaser.heading}
           </h2>
 
-          <p className="lead">
-            <FactText fact={tourTeaser.body} />
-          </p>
+          <p className="lead">{tourTeaser.body}</p>
 
           <p className="mt-[var(--space-l)]">
             <Link href="/farm" className="btn btn--solid">

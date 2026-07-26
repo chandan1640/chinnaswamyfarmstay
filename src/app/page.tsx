@@ -2,7 +2,7 @@
  * Home. The land at every hour.
  *
  * Five blocks, in the order the original site had them: the hero, a teaser for
- * the 360 tour, the three experiences, the four seasons, and a closing call to
+ * the 360 tour, the things to do, the four seasons, and a closing call to
  * action. The one structural change is that the tour teaser now points at
  * `/farm` rather than at a photo gallery, because the gallery route is gone and
  * the panorama absorbed what it did.
@@ -21,9 +21,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import LandHero from '@/components/hero/LandHero';
-import ExperienceCards from '@/components/sections/ExperienceCards';
-import { FactText } from '@/components/sections/Fact';
 import SeasonTimeline from '@/components/sections/SeasonTimeline';
+import ThingsToDo from '@/components/sections/ThingsToDo';
 import Reveal from '@/components/ui/Reveal';
 import SectionMarker from '@/components/ui/SectionMarker';
 import TourTeaser from '@/components/sections/TourTeaser';
@@ -59,18 +58,18 @@ export default function HomePage() {
       <section className="section shell" aria-labelledby="home-experiences">
         <Reveal>
           <SectionMarker
-            code={sectionMarkers.experiences.code}
-            kannada={sectionMarkers.experiences.kannada}
-            label={sectionMarkers.experiences.title}
+            code={sectionMarkers.thingsToDo.code}
+            kannada={sectionMarkers.thingsToDo.kannada}
+            label={sectionMarkers.thingsToDo.title}
           />
         </Reveal>
         <Reveal delay={0.08}>
           <h2 id="home-experiences" className="section-title mt-[var(--space-m)]">
-            Three ways to spend a day on the land
+            Things to do while the day goes
           </h2>
         </Reveal>
         <Reveal delay={0.16}>
-          <ExperienceCards />
+          <ThingsToDo />
         </Reveal>
         <p className="mt-[var(--space-l)]">
           <Link href="/stay" className="btn btn--ghost">
@@ -98,18 +97,11 @@ export default function HomePage() {
       </section>
 
       <section className="section shell" aria-labelledby="home-cta">
-        {/* Read through `FactText` rather than `.value`, even though all three
-            are verified today: the badge then appears by itself if one is ever
-            downgraded to a placeholder, instead of the downgrade going unnoticed. */}
-        <p className="eyebrow">
-          <FactText fact={closingCta.eyebrow} />
-        </p>
+        <p className="eyebrow">{closingCta.eyebrow}</p>
         <h2 id="home-cta" className="page-title mt-[var(--space-xs)]">
-          <FactText fact={closingCta.title} />
+          {closingCta.title}
         </h2>
-        <p className="lead">
-          <FactText fact={closingCta.sub} />
-        </p>
+        <p className="lead">{closingCta.sub}</p>
         <div className="mt-[var(--space-l)] flex flex-wrap gap-[var(--space-s)]">
           <Link href="/stay" className="btn btn--solid">
             {closingCta.primary}

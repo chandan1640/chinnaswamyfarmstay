@@ -23,7 +23,7 @@
  * (an areca grove, a coffee-shaded old path, a valley of ridges) described the
  * invented Malnad estate from the recovered demo content, not this property.
  * These four describe things the listing actually confirms: the man-made pond,
- * the fifty year old stone water tank the house is built inside, the space under
+ * the eighty year old stone water tank the house is built inside, the space under
  * its Mangalore tiles, and the infinity pool.
  *
  * THE LAST TWO ARE `provisional`. Nobody on this project has seen Prakruthi
@@ -60,7 +60,7 @@ export const PANO_NODES: Record<string, PanoNode> = {
     id: 'tank-outside',
     house: 'chinnaswamy',
     name: 'The tank, from outside',
-    alt: 'Outside the stone walls of the fifty year old water storage tank that the house is built inside, with the Mangalore tile roof sitting over them. This viewpoint is a generated placeholder until the photograph is taken.',
+    alt: 'Outside the stone walls of the eighty year old water storage tank that the house is built inside, with the Mangalore tile roof sitting over them. This viewpoint is a generated placeholder until the photograph is taken.',
     // Along the stone, which is the one thing here nobody else has.
     defaultYaw: 5.05,
     variants: [...PHASES],

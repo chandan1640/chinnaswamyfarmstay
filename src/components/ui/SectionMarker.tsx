@@ -1,7 +1,7 @@
 /**
  * The small bilingual rule that opens every section.
  *
- *     ———  DAWN ಮುಂಜಾನೆ   Walk the farmhouse
+ *     ---  DAWN ಮುಂಜಾನೆ   Walk the farmhouse
  *
  * A short rule, then the phase word in turmeric mono uppercase, then the same
  * word in Kannada, then the section's own label in the display serif. Ported

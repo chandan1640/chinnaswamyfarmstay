@@ -46,7 +46,6 @@
 import Link from 'next/link';
 
 import LandLayers from '@/components/hero/LandLayers';
-import { valueOf } from '@/content/facts';
 import { heroCopy } from '@/content/manifest';
 import { BRAND, PALETTES } from '@/lib/theme/palettes';
 
@@ -123,7 +122,7 @@ const HERO_CSS = `
  *
  * The foot fades too, over its trailing 3rem. That falls entirely inside the
  * block's own bottom padding (--fs-hero-clearance plus a further 1.5-3rem,
- * always well over 3rem), so the fade never reaches a glyph — it only softens
+ * always well over 3rem), so the fade never reaches a glyph; it only softens
  * the straight edge the old hard stop cut across the land's curved silhouette
  * underneath, which is what read as a pasted-on card rather than ground.
  */
@@ -390,8 +389,7 @@ export default function LandHero() {
           </span>
         </h1>
 
-        {/* A verified fact, so it renders as itself. Nothing here is provisional. */}
-        <p className="fs-hero__sub">{valueOf(heroCopy.sub)}</p>
+        <p className="fs-hero__sub">{heroCopy.sub}</p>
 
         <div className="fs-hero__ctas">
           <Link href="/farm" className="fs-hero__cta">

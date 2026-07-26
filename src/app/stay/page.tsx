@@ -20,9 +20,8 @@
 
 import type { Metadata } from 'next';
 
-import ExperienceCards from '@/components/sections/ExperienceCards';
-import { FactText } from '@/components/sections/Fact';
 import HouseCards from '@/components/sections/HouseCards';
+import ThingsToDo from '@/components/sections/ThingsToDo';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, closingCta, sectionMarkers } from '@/content/manifest';
 import { pageMetadata } from '@/lib/seo/jsonld';
@@ -38,15 +37,11 @@ export default function StayPage() {
         <h1 className="page-title mt-[var(--space-m)]">The houses</h1>
 
         {/*
-         * The lead is `closingCta.sub`, which is verified and says the one thing
-         * a visitor most needs to know before they read two blocks of house copy:
-         * that the booking happens somewhere else. Writing a fresh sentence here
-         * would mean writing a fresh claim, and there is nothing left to claim
-         * that the listing confirms.
+         * The lead is `closingCta.sub`, which says the one thing a visitor most
+         * needs to know before they read two blocks of house copy: that the
+         * booking happens somewhere else.
          */}
-        <p className="lead">
-          <FactText fact={closingCta.sub} />
-        </p>
+        <p className="lead">{closingCta.sub}</p>
       </header>
 
       <div className="shell">
@@ -55,15 +50,15 @@ export default function StayPage() {
 
       <section className="section shell" aria-labelledby="stay-experiences">
         <SectionMarker
-          code={sectionMarkers.experiences.code}
-          kannada={sectionMarkers.experiences.kannada}
-          label={sectionMarkers.experiences.title}
+          code={sectionMarkers.thingsToDo.code}
+          kannada={sectionMarkers.thingsToDo.kannada}
+          label={sectionMarkers.thingsToDo.title}
         />
         <h2 id="stay-experiences" className="section-title mt-[var(--space-m)]">
-          Ways to spend a day here
+          Things to do here
         </h2>
         {/* `h2` above, so the cards are `h3`: the outline must not skip a level. */}
-        <ExperienceCards detailed headingLevel="h3" />
+        <ThingsToDo headingLevel="h3" />
       </section>
     </>
   );

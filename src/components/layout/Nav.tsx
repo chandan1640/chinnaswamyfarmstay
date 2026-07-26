@@ -33,7 +33,7 @@
  * paper wash so the links stay legible over whatever section has scrolled up;
  * above the fold the bar is pure type over the sky. Separately, it tracks
  * scroll direction and slides the whole bar off the top on the way down,
- * bringing it back on any scroll up — it isn't needed while a visitor is
+ * bringing it back on any scroll up; it isn't needed while a visitor is
  * reading down a page, and hiding it gives the scenery the full frame. That
  * hide is cancelled under 820px, where the toggle button is the only way to
  * reach the menu and has to stay reachable regardless of scroll direction.

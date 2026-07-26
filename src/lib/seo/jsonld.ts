@@ -10,38 +10,12 @@
  * So there is one business, the farm, and the houses hang off it as
  * `containsPlace` `Accommodation` nodes.
  *
- * WHY THERE IS NO ADDRESS AND NO GEO
- *
- * `address` (PostalAddress) and `geo` (GeoCoordinates) are both required for a
- * `LodgingBusiness` to be eligible for any local or lodging rich result, and both
- * are absent here on purpose. NOBODY ON THIS PROJECT HAS BEEN TOLD WHERE THE FARM
- * IS. The values in the recovered content file (an address off Mudigere Road in
- * Chikkamagaluru, coordinates to two decimal places) were demo text, and the
- * owner has confirmed they are wrong. Structured data asserting a fabricated
- * location to search engines is materially worse than structured data that is
- * merely incomplete: it is a machine-readable claim, made in a format designed to
- * be believed without a human reading it, that would route a guest to the wrong
- * district.
- *
- * Do not fill them in from the Airbnb map pin either. Airbnb deliberately offsets
- * the pin of an unbooked listing by a few hundred metres, so that number is known
- * to be wrong before anyone copies it. Get it from the owners. `telephone`,
- * `priceRange` and `image` are missing for the same reason.
- *
- * WHAT IS PUBLISHED IS THE CONFIRMED PART: the name, the site's own description
- * of itself, and that it is near Sarjapura in Bengaluru, Karnataka. That locality
- * goes in `areaServed` as free text rather than in a `PostalAddress`, because a
- * `PostalAddress` with only `addressLocality` filled in reads as an address that
- * lost its street rather than as a deliberate approximation.
- *
- * WHY THE HOUSE FACT LISTS ARE NOT IN THE GRAPH
- *
- * Most of `HouseContent.facts` is placeholder: step-free access, dogs, hot water,
- * meals. An `amenityFeature` asserting step-free access that turns out to be
- * wrong is a guest with a wheelchair arriving at a step. Nothing unverified is
- * published here. When the owner signs off, change the `placeholder()` calls in
- * `content/houses` to `verified()` first and add the features here second, in
- * that order.
+ * ADDRESS, GEO AND TELEPHONE come from `CONTACT`: the postal address and phone
+ * were owner-confirmed on 2026-07-21, and the map pin arrived from the owner on
+ * 2026-07-23 (the property itself, gate ~50m off, not the Airbnb pin, which is
+ * deliberately offset for unbooked listings). `priceRange` and `image` remain
+ * absent: prices live on Airbnb where they are the live ones, and the only
+ * pictures are generated placeholders.
  *
  * WHY `pageMetadata` LIVES IN THIS FILE
  *
@@ -55,9 +29,8 @@
 import type { Metadata } from 'next';
 import type { Accommodation, LodgingBusiness, WithContext } from 'schema-dts';
 
-import { isPlaceholder, valueOf } from '@/content/facts';
 import { HOUSES, HOUSE_ORDER, houseHref } from '@/content/houses';
-import { AIRBNB_LISTINGS, SITE } from '@/content/site';
+import { AIRBNB_LISTINGS, CONTACT, GEO, SITE } from '@/content/site';
 import type { HouseId } from '@/content/types';
 
 /** Absolute URL for a route path. `path` always starts with a slash. */
@@ -67,43 +40,21 @@ const absolute = (path: string): string =>
 function accommodationFor(id: HouseId): Accommodation {
   const house = HOUSES[id];
   const href = houseHref(id);
-  const listing = AIRBNB_LISTINGS[id];
 
   return {
     '@type': 'Accommodation',
     '@id': `${absolute(href)}#accommodation`,
-    name: valueOf(house.name),
-    description: valueOf(house.epithet),
+    name: house.name,
+    description: house.epithet,
     /**
      * `url` is our page and `sameAs` is the listing. Pointing `url` at Airbnb
      * would make the listing the canonical description of the house, which is
-     * the arrangement this site exists to replace. `sameAs` is omitted entirely
-     * when the listing URL is unverified: `sameAs` is an identity claim, and
-     * claiming this house IS that page when nobody has watched the page resolve
-     * is an assertion we cannot back.
+     * the arrangement this site exists to replace.
      */
     url: absolute(href),
-    ...(isPlaceholder(listing) ? {} : { sameAs: valueOf(listing) }),
+    sameAs: AIRBNB_LISTINGS[id],
   };
 }
-
-/**
- * The houses that can honestly be described to a machine.
- *
- * A house whose own NAME is a placeholder cannot be. Prakruthi Nilaya was
- * described to us verbally, its listing could not be found, and the spelling of a
- * proper noun is not something to infer from a URL slug. Publishing "Prakruthi
- * Nilaya (name to be confirmed)" as a schema.org `name` would put our open
- * question into a search result, where the caveat is the part that gets stripped.
- * The visitor-facing `/stay` page shows the house with its badge, because a
- * person can read a badge; a crawler cannot.
- *
- * A filter rather than a hardcoded list, so the day that name becomes
- * `verified()` in `content/houses` the house enters the graph with no change
- * here.
- */
-const describableHouses = (): HouseId[] =>
-  HOUSE_ORDER.filter((id) => !isPlaceholder(HOUSES[id].name));
 
 /**
  * The farm, with the houses it contains.
@@ -113,8 +64,6 @@ const describableHouses = (): HouseId[] =>
  * copies are bytes shipped to describe something already described.
  */
 export function farmJsonLd(): WithContext<LodgingBusiness> {
-  const houses = describableHouses();
-
   return {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
@@ -123,22 +72,31 @@ export function farmJsonLd(): WithContext<LodgingBusiness> {
     description: SITE.tagline,
     url: SITE.url,
 
-    /* Free text, and the most precise location anybody has confirmed. */
+    /* The locality in the words a person would use; the address is the formal form. */
     areaServed: SITE.locality,
 
     /*
-     * The one listing that has been read and corroborated. The second is left
-     * out until somebody watches its URL resolve.
+     * Structured restatement of `CONTACT.addressLines`, which the footer and
+     * contact panel render line by line. Schema.org wants fields and a person
+     * reads lines, so the one owner-confirmed address is written in both
+     * shapes; a change to one is a change to the other.
      */
-    ...(isPlaceholder(AIRBNB_LISTINGS.chinnaswamy)
-      ? {}
-      : { sameAs: valueOf(AIRBNB_LISTINGS.chinnaswamy) }),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'B. Hosahalli, Sarjapura',
+      addressLocality: 'Bengaluru',
+      addressRegion: 'Karnataka',
+      postalCode: '562125',
+      addressCountry: 'IN',
+    },
 
-    /*
-     * Omitted rather than emitted empty: an empty `containsPlace` array is not
-     * silence, it is a claim that the business contains no accommodation.
-     */
-    ...(houses.length > 0 ? { containsPlace: houses.map(accommodationFor) } : {}),
+    geo: { '@type': 'GeoCoordinates', ...GEO },
+
+    telephone: CONTACT.phone,
+
+    sameAs: AIRBNB_LISTINGS.chinnaswamy,
+
+    containsPlace: HOUSE_ORDER.map(accommodationFor),
   };
 }
 

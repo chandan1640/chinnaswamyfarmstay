@@ -1,16 +1,10 @@
 /**
  * Visit. Getting here, reaching us, and the questions people ask.
  *
- * ALMOST EVERYTHING ON THIS PAGE IS A PLACEHOLDER, and it says so line by line.
- * Nobody on this project has been told the postal address, the coordinates, the
- * phone number or the check-in times. The original site had all of them, and all
- * of them were demo text: an address off Mudigere Road in a district the property
- * is not in, coordinates to two decimal places, and `+91 90000 00000`.
- *
- * The one thing that IS confirmed is the rough location, and it is the useful
- * part anyway: near Sarjapura on the south-eastern edge of Bengaluru, about 2km
- * from Azim Premji University and about 54km from the airport. That is enough for
- * a visitor to know whether this is a two hour drive or a twenty minute one.
+ * WHAT IS CONFIRMED (July 2026, by the owner): the postal address, the phone
+ * number, and the map pin, the property itself, its gate ~50m from the house.
+ * The directions and getting-around copy are assumed (see the note in
+ * `content/manifest`); the check-in times come from the listing.
  *
  * NO EMBEDDED MAP. `ContactPanel` renders a LINK when there is a URL to link to,
  * never an iframe. A Google Maps embed loads third-party script and sets cookies
@@ -26,7 +20,6 @@
 import type { Metadata } from 'next';
 
 import ContactPanel from '@/components/sections/ContactPanel';
-import { FactText } from '@/components/sections/Fact';
 import FaqList from '@/components/sections/FaqList';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, visitCopy } from '@/content/manifest';
@@ -40,13 +33,9 @@ export default function VisitPage() {
       <header className="page-head shell">
         <SectionMarker label="Find your way here" />
 
-        <h1 className="page-title mt-[var(--space-m)]">
-          <FactText fact={visitCopy.title} />
-        </h1>
+        <h1 className="page-title mt-[var(--space-m)]">{visitCopy.title}</h1>
 
-        <p className="lead">
-          <FactText fact={visitCopy.lead} />
-        </p>
+        <p className="lead">{visitCopy.lead}</p>
       </header>
 
       <section className="section--tight shell" aria-labelledby="visit-directions">
@@ -56,17 +45,11 @@ export default function VisitPage() {
               The last two kilometres
             </h2>
 
-            <p className="mt-[var(--space-m)] text-ink-muted">
-              <FactText fact={visitCopy.directions} />
-            </p>
+            <p className="mt-[var(--space-m)] text-ink-muted">{visitCopy.directions}</p>
 
-            <p className="mt-[var(--space-m)] text-ink-muted">
-              <FactText fact={visitCopy.gettingAround} />
-            </p>
+            <p className="mt-[var(--space-m)] text-ink-muted">{visitCopy.gettingAround}</p>
 
-            <p className="mt-[var(--space-m)] text-ink-muted">
-              <FactText fact={visitCopy.checkIn} />
-            </p>
+            <p className="mt-[var(--space-m)] text-ink-muted">{visitCopy.checkIn}</p>
           </div>
 
           <div>

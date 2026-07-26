@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   /*
    * Every relative URL in every route's metadata (canonicals, `og:url`) is
    * resolved against this. `SITE.url` is still a placeholder reserved domain:
-   * see `SITE_FACTS.url`. It has to be absolute and it has to parse, which is
+   * see the note in `content/site`. It has to be absolute and it has to parse, which is
    * why that placeholder is a real `.example` URL rather than an empty string.
    */
   metadataBase: new URL(SITE.url),

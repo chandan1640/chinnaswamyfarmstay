@@ -15,8 +15,7 @@
     "gen:boot": "node scripts/build-boot-theme.mjs",
     "gen:panos": "node scripts/generate-placeholder-panoramas.mjs",
     "verify:panos": "node scripts/verify-panoramas.mjs",
-    "check:tokens": "node scripts/check-tokens.mjs",
-    "facts": "node scripts/list-placeholders.mjs"
+    "check:tokens": "node scripts/check-tokens.mjs"
   },
   "dependencies": {
     "@photo-sphere-viewer/core": "5.14.3",

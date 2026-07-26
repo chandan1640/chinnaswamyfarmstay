@@ -27,10 +27,8 @@
 import type { Metadata } from 'next';
 
 import PanoramaViewer from '@/components/panorama/PanoramaViewer';
-import { FactText } from '@/components/sections/Fact';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, farmIntro } from '@/content/manifest';
-import { isPlaceholder } from '@/content/facts';
 import { pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/farm', ...PAGE_SEO['/farm'] });
@@ -51,13 +49,9 @@ export default function FarmPage() {
          */}
         <SectionMarker label="Walk the farmhouse" />
 
-        <h1 className="page-title mt-[var(--space-m)]">
-          <FactText fact={farmIntro.title} />
-        </h1>
+        <h1 className="page-title mt-[var(--space-m)]">{farmIntro.title}</h1>
 
-        <p className="lead">
-          <FactText fact={farmIntro.lead} />
-        </p>
+        <p className="lead">{farmIntro.lead}</p>
 
         {/*
          * `aria-hidden` because it repeats the lead above in shorthand. A screen
@@ -76,13 +70,11 @@ export default function FarmPage() {
          * DELETE THIS NOTICE THE DAY THE REAL PANORAMAS LAND, and not before. The
          * files under `public/panoramas` are generated placeholder art, and a
          * visitor who mistook a generated gradient for the property would have
-         * been misled by us. The `isPlaceholder` guard means removing the notice
-         * is one edit in `content/manifest`, not an edit here.
+         * been misled by us. Emptying `farmIntro.imageryNotice` in
+         * `content/manifest` removes it; no edit here.
          */}
-        {isPlaceholder(farmIntro.imageryNotice) ? (
-          <p className="shell mt-[var(--space-m)] text-ink-muted">
-            <FactText fact={farmIntro.imageryNotice} />
-          </p>
+        {farmIntro.imageryNotice ? (
+          <p className="shell mt-[var(--space-m)] text-ink-muted">{farmIntro.imageryNotice}</p>
         ) : null}
       </section>
     </>

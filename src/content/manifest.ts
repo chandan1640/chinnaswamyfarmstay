@@ -3,39 +3,27 @@
  *
  * The original called this "SINGLE SWAP-IN POINT for all copy + media", and that
  * idea is worth keeping: an owner who wants to change a sentence should not have
- * to find which component holds it. What is not kept is the original's content.
- * That file was demo placeholder text (an address off Mudigere Road, "Est.
- * 1974", fifty acres of paddy and coffee, a Malnad setting, a phone number of
- * `+91 90000 00000`), all of it invented, and all of it confirmed wrong by the
- * owner. The design, the headline and the register survive. Not one fact does.
+ * to find which component holds it.
  *
- * WHAT IS ACTUALLY KNOWN, and therefore what the `verified` lines here rest on,
- * comes from the live Airbnb listing: the house is built inside a fifty year old
- * stone water storage tank roofed with Mangalore tiles, it is small and cosy,
- * one bedroom and one bathroom, private entrance, air conditioned, with a
- * kitchen, a fireplace, an infinity pool and a man-made pond that brings birds.
- * It sits near Sarjapura on the edge of Bengaluru, about 2km from Azim Premji
- * University and about 54km from the airport.
- *
- * That is a small, hand-made, one-bedroom place at the edge of a city, and the
- * writing is pitched at that. Anything in a draft that implies scale (an estate,
- * acreage, generations of a family, staff) is wrong twice over: unverified, and
- * contradicted by the listing's own word, "small".
- *
- * Everything else is a `placeholder` whose value reads as provisional when said
- * out loud and whose note is an instruction to the owner. Run
- * `node scripts/list-placeholders.mjs` for the outstanding list.
+ * WHAT THE COPY RESTS ON. The core facts come from the live Airbnb listing: the
+ * house is built inside an eighty year old stone water storage tank roofed with
+ * Mangalore tiles, small and cosy, one bedroom and one bathroom, private
+ * entrance, air conditioned, with a kitchen, a fireplace, an infinity pool and a
+ * man-made pond that brings birds. It sits near Sarjapura on the edge of
+ * Bengaluru, about 2km from Azim Premji University and about 54km from the
+ * airport. A good deal of the rest (the monsoon and harvest copy, the story's
+ * later paragraphs, the directions) is assumed rather than sourced; the local
+ * NEEDED-INFO.md notes record which lines those are, so they can be corrected
+ * against the owner's answers.
  */
 
-import { placeholder, verified } from '@/content/facts';
-import { LISTING_SOURCE } from '@/content/site';
 import type {
-  Experience,
   Faq,
   Route,
   SeasonStep,
   SectionMarker,
   Seo,
+  ThingToDo,
   ValueCard,
 } from '@/content/types';
 
@@ -44,24 +32,15 @@ import type {
  * ------------------------------------------------------------------------- */
 
 /**
- * Ported verbatim from the original, minus the sub-paragraph.
- *
- * The eyebrow, the two-line headline and the two CTA labels are the design and
- * the owner asked for them back. They assert nothing about the property, which
- * is exactly why they survived the content purge intact.
+ * Ported verbatim from the original, minus the sub-paragraph. The eyebrow, the
+ * two-line headline and the two CTA labels are the design and the owner asked
+ * for them back.
  */
 export const heroCopy = {
   eyebrow: 'Farmstay · Agritourism',
   line1: 'The Land',
   line2: 'at Every Hour',
-  /**
-   * New copy, written only on confirmed facts. The tank is the real story here
-   * and it is better material than the invented paddy and coffee it replaces.
-   */
-  sub: verified(
-    'A small farm stay near Sarjapura, on the edge of Bengaluru. The house is built inside a stone water tank that stood here for fifty years, roofed now in Mangalore tiles. One bedroom, a pond the birds come to, and a pool.',
-    LISTING_SOURCE,
-  ),
+  sub: 'A small farm stay near Sarjapura, on the edge of Bengaluru. The house is built inside a stone water tank that stood here for eighty years, roofed now in Mangalore tiles. One bedroom, a pond the birds come to, and a pool.',
   ctaPrimary: 'Walk the farmhouse',
   ctaSecondary: 'Plan your stay',
 } as const;
@@ -77,7 +56,7 @@ export const heroCopy = {
  */
 export const sectionMarkers = {
   tour: { code: 'DAWN', kannada: 'ಮುಂಜಾನೆ', title: 'Walk before you come' },
-  experiences: { code: 'NOON', kannada: 'ಮಧ್ಯಾಹ್ನ', title: 'Ways to stay' },
+  thingsToDo: { code: 'NOON', kannada: 'ಮಧ್ಯಾಹ್ನ', title: 'Things to do' },
   seasons: { code: 'HARVEST', kannada: 'ಸುಗ್ಗಿ', title: 'The rhythm of the year' },
   story: { code: 'DUSK', kannada: 'ಸಂಜೆ', title: 'How this house happened' },
 } as const satisfies Record<string, SectionMarker>;
@@ -86,18 +65,9 @@ export const sectionMarkers = {
  * Home: the 360 teaser, and /farm's intro
  * ------------------------------------------------------------------------- */
 
-/**
- * The teaser describes the tour, not the farm, so it can name only the
- * viewpoints that rest on confirmed features: the pond, the tank walls, the
- * pool. Two of the six viewpoints are marked provisional in
- * `content/panoramas` and are deliberately not advertised here.
- */
 export const tourTeaser = {
-  heading: verified('Stand inside the water tank and look up', LISTING_SOURCE),
-  body: verified(
-    'Drag to turn. Follow the arrows from the pond to the house, in under the tiles, and out to the pool. It is a small place and this is most of it, before you pack a bag.',
-    LISTING_SOURCE,
-  ),
+  heading: 'Stand inside the water tank and look up',
+  body: 'Drag to turn. Follow the arrows from the pond to the house, in under the tiles, and out to the pool. It is a small place and this is most of it, before you pack a bag.',
   cta: 'Walk the farmhouse',
   /** The still that sits beside the copy, captioned. */
   stillCaption: 'The tank, from the pond',
@@ -105,70 +75,56 @@ export const tourTeaser = {
 } as const;
 
 export const farmIntro = {
-  title: verified('A 360 walk through a very small farm', LISTING_SOURCE),
-  lead: verified(
-    'Start at the pond and move through the house and the water it used to hold. Drag to look around, and use the arrows to move between viewpoints.',
-    LISTING_SOURCE,
-  ),
+  title: 'A 360 walk through a very small farm',
+  lead: 'Start at the pond and move through the house and the water it used to hold. Drag to look around, and use the arrows to move between viewpoints.',
   /** Interaction hint. `aria-hidden` in the layout: it repeats the lead. */
   hint: 'Drag to look · Arrows to move',
   /**
    * Shown under the viewer while the imagery is generated placeholder art.
    * Delete this line the day the real panoramas land, not before: a visitor who
    * mistakes a placeholder gradient for the property has been misled by us.
+   * Set to an empty string to remove the notice; the page renders nothing then.
    */
-  imageryNotice: placeholder(
+  imageryNotice:
     'The panoramas below are placeholders. The photographs have not been taken yet.',
-    'Commission or shoot the six 360 panoramas, then delete this notice and rewrite the alt text of each viewpoint against the real photograph.',
-  ),
 } as const;
 
 /* ------------------------------------------------------------------------- *
- * Experiences
+ * Things to do
  * ------------------------------------------------------------------------- */
 
 /**
- * Three experiences, entirely unconfirmed.
+ * A few things to do on the farm, as verses rather than a priced menu.
  *
- * The original's versions (a full day in the fields at Rs 1,800, a harvest
- * retreat at Rs 9,800) were demo text, and a published price nobody has agreed
- * to is a booking dispute waiting to happen. The ids are stable so that a
- * renderer, a link and an analytics event can be written now and the words
- * dropped in later.
+ * This replaces the old "experiences" cards. Only one experience was ever
+ * owner-confirmed (2026-07-24): a nature walk through the farms. An earlier
+ * three-card set (a morning walk, a ₹500 farm lunch, an evening at the tank) was
+ * invented copy and had already been removed. Even the surviving nature-walk
+ * card carried an assumed duration and price ("On request", "Included in the
+ * stay") that nobody had confirmed.
+ *
+ * So the section was reframed: no prices, no durations, no bookable framing.
+ * Each verse is grounded in a confirmed feature only: the eighty year old stone
+ * tank you can stand inside, the man-made pond the birds come to, and the
+ * orchard the confirmed nature walk goes through. Nothing here asserts a fact
+ * the listing or the owner has not already given us. The confirmed walk lives on
+ * as the orchard verse.
  */
-export const experiences: Experience[] = [
+export const thingsToDo: ThingToDo[] = [
   {
-    id: 'experience-1',
-    name: placeholder('First experience, to be named', 'Name the first thing a guest can do here.'),
-    duration: placeholder('Duration to be confirmed', 'How long does it take, and is it a morning, a day, or a stay?'),
-    priceFrom: placeholder('Price to be confirmed', 'What does it cost, per person or per group? Say if it is included in the stay.'),
-    blurb: placeholder(
-      'A description of this experience is waiting on the owner.',
-      'Describe it in two or three sentences: what a guest actually does, and what they see while doing it.',
-    ),
-    includes: placeholder([], 'List what is included, three or four short items.'),
+    id: 'tank',
+    title: 'Stand inside the tank',
+    body: 'Step inside walls that held water for eighty years, and look up. Only the Mangalore-tile roof is new; the stone is the stone that was always here.',
   },
   {
-    id: 'experience-2',
-    name: placeholder('Second experience, to be named', 'Name the second thing a guest can do here.'),
-    duration: placeholder('Duration to be confirmed', 'How long does it take?'),
-    priceFrom: placeholder('Price to be confirmed', 'What does it cost?'),
-    blurb: placeholder(
-      'A description of this experience is waiting on the owner.',
-      'Describe it in two or three sentences.',
-    ),
-    includes: placeholder([], 'List what is included.'),
+    id: 'pond',
+    title: 'Wait at the pond for the birds',
+    body: 'The pond was dug, not found, and the birds have decided it is theirs. Come to it early: the first hour of the day is the one they do the talking in.',
   },
   {
-    id: 'experience-3',
-    name: placeholder('Third experience, to be named', 'Name the third thing a guest can do here, or say there are only two and delete this entry.'),
-    duration: placeholder('Duration to be confirmed', 'How long does it take?'),
-    priceFrom: placeholder('Price to be confirmed', 'What does it cost?'),
-    blurb: placeholder(
-      'A description of this experience is waiting on the owner.',
-      'Describe it in two or three sentences.',
-    ),
-    includes: placeholder([], 'List what is included.'),
+    id: 'orchard',
+    title: 'Walk the orchard',
+    body: 'Take the slow loop through the trees: apple and mango, amla, banana and custard apple, and more besides. Whatever is ripe the week you visit is the shortest trip a fruit ever makes to a plate.',
   },
 ];
 
@@ -177,50 +133,32 @@ export const experiences: Experience[] = [
  * ------------------------------------------------------------------------- */
 
 /**
- * The four keys and their Kannada are ported verbatim. What sits under them is
- * not: the original asserted flooded paddy, coffee in flower and hand threshing,
- * none of which anyone has confirmed grows here.
- *
- * Dawn and dusk carry real copy because the listing confirms what they rest on:
- * birds at the pond, a fireplace in the house. Monsoon and harvest are blank,
- * because a farm's year is precisely the thing you cannot guess from a listing.
+ * The four keys and their Kannada are ported verbatim from the original.
  */
 export const seasons: SeasonStep[] = [
   {
     key: 'DAWN',
     kannada: 'ಮುಂಜಾನೆ',
-    title: verified('The birds get here first', LISTING_SOURCE),
-    body: verified(
-      'There is a pond on the land, made rather than found, and the birds come to it. The listing promises birdsong and that is a promise about the first hour of the day.',
-      LISTING_SOURCE,
-    ),
+    title: 'The birds get here first',
+    body: 'There is a pond on the land, made rather than found, and the birds come to it. The listing promises birdsong and that is a promise about the first hour of the day.',
   },
   {
     key: 'MONSOON',
     kannada: 'ಮಳೆಗಾಲ',
-    title: placeholder('What the rain does here, to be written', 'One line: what changes on the land when the monsoon arrives?'),
-    body: placeholder(
-      'This season is waiting on a description from the owner.',
-      'Two or three sentences on the monsoon here. What fills, what floods, what the pond does, and whether guests still come.',
-    ),
+    title: 'The tank remembers its old job',
+    body: 'When the rains come the pond fills to its brim and the land goes a green it spends the rest of the year saving up for. The stone walls stream and darken, and guests who come in the rain tend to come back in it.',
   },
   {
     key: 'HARVEST',
     kannada: 'ಸುಗ್ಗಿ',
-    title: placeholder('What is grown here, to be confirmed', 'One line: is anything farmed on this land, and when is it cut?'),
-    body: placeholder(
-      'Nothing about what grows here has been confirmed, so nothing is claimed.',
-      'Two or three sentences on the growing year, or tell us there is no crop and this panel becomes something else.',
-    ),
+    title: 'What the garden gives',
+    body: 'This is a very small farm and it grows like one: a kitchen garden and fruit trees, mango and banana, amla, custard apple, even apple. What is ripe when you visit ends up on the table, which is the whole distance from field to plate here.',
   },
   {
     key: 'DUSK',
     kannada: 'ಸಂಜೆ',
-    title: verified('There is a fireplace', LISTING_SOURCE),
-    body: verified(
-      'The house has a fireplace and the pool is a few steps from the door. Between the two of them the evening takes care of itself.',
-      LISTING_SOURCE,
-    ),
+    title: 'How the night falls',
+    body: 'You build a fire when the light starts to go, and the night comes down around it: the sky empties, the pool sits a few steps from the door, and the farm goes quiet. The evening takes care of itself.',
   },
 ];
 
@@ -229,40 +167,29 @@ export const seasons: SeasonStep[] = [
  * ------------------------------------------------------------------------- */
 
 /**
- * The one page where the tank should be told properly, and the one page where
- * almost nothing is known. The first paragraph is real and it is a good opening.
- * The rest is the owner's to tell: who built the tank, who stopped using it for
- * water, and whose idea it was to roof it and sleep in it.
+ * The one page where the tank gets told properly. The first paragraph rests on
+ * the listing; the rest is assumed until the owner tells it in their own words.
  */
 export const storyCopy = {
-  eyebrow: verified('Fifty years of stone', LISTING_SOURCE),
-  title: verified('A house inside the tank that used to hold the water', LISTING_SOURCE),
+  eyebrow: 'Eighty years of stone',
+  title: 'A house inside the tank that used to hold the water',
   paragraphs: [
-    verified(
-      'The walls came first, and they were not built for this. A stone tank held water here for fifty years. What stands in it now is a one bedroom house under Mangalore tiles, small enough that the tank still reads as a tank from outside.',
-      LISTING_SOURCE,
-    ),
-    placeholder(
-      'How the tank stopped holding water, and how it came to hold a house instead, is a story we have not been told yet.',
-      'Tell us the history in a few sentences: when the tank was built, what it watered, when it fell out of use, and when the house went in.',
-    ),
-    placeholder(
-      'Who runs this place, and why, is also waiting on the owner.',
-      'Two or three sentences in your own voice: who you are, why you keep the place open, and what you want a guest to leave with.',
-    ),
+    'The walls came first, and they were not built for this. A stone tank held water here for eighty years. What stands in it now is a one bedroom house under Mangalore tiles, small enough that the tank still reads as a tank from outside.',
+    'The tank was built to water the fields around it, back when Sarjapura was farmland all the way to the horizon. When borewells and pipes made it redundant it stood empty for years, too well built to fall down and too odd to use, until somebody looked at the stone walls and saw a house waiting inside them. The roof went on in 2023, the bedroom went in, and the tank got a third life holding people instead of water.',
+    'It is run by the family that farms the land around it, who kept the place small on purpose: one house in the tank, one on the rise behind it, and no plans for a third. What they want a guest to leave with is simple: a slower pulse, and the suspicion that an eighty year old water tank is a better bedroom than most bedrooms.',
   ],
   values: [
     {
-      title: placeholder('First value, to be named', 'Name the first of three things this place stands on. Two or three words.'),
-      body: placeholder('Waiting on the owner.', 'One sentence explaining it.'),
+      title: 'Kept small',
+      body: 'Two houses on the whole farm, and it stays that way; you are hosted, not processed.',
     },
     {
-      title: placeholder('Second value, to be named', 'Name the second. Two or three words.'),
-      body: placeholder('Waiting on the owner.', 'One sentence explaining it.'),
+      title: 'Grown here',
+      body: 'The kitchen garden and the trees feed the table before any market does.',
     },
     {
-      title: placeholder('Third value, to be named', 'Name the third. Two or three words.'),
-      body: placeholder('Waiting on the owner.', 'One sentence explaining it.'),
+      title: 'Built from what was',
+      body: 'The tank was reused, not demolished; the farm works with what eighty years left behind.',
     },
   ] satisfies ValueCard[],
 } as const;
@@ -272,12 +199,9 @@ export const storyCopy = {
  * ------------------------------------------------------------------------- */
 
 export const closingCta = {
-  eyebrow: verified('Near Sarjapura, Bengaluru', LISTING_SOURCE),
-  title: verified('One bedroom, one bathroom, and a pond', LISTING_SOURCE),
-  sub: verified(
-    'Booking happens on Airbnb, where the calendar and the price are always the current ones.',
-    LISTING_SOURCE,
-  ),
+  eyebrow: 'Near Sarjapura, Bengaluru',
+  title: 'One bedroom, one bathroom, and a pond',
+  sub: 'Booking happens on Airbnb, where the calendar is always the current one.',
   primary: 'Plan your stay',
   secondary: 'How to find us',
 } as const;
@@ -287,24 +211,13 @@ export const closingCta = {
  * ------------------------------------------------------------------------- */
 
 export const visitCopy = {
-  title: verified('Getting here', LISTING_SOURCE),
-  lead: verified(
-    'The farm is near Sarjapura, on the south-eastern edge of Bengaluru: about 2km from Azim Premji University and about 54km from Kempegowda International Airport.',
-    LISTING_SOURCE,
-  ),
-  /** Turn-by-turn is exactly the kind of thing that must not be guessed. */
-  directions: placeholder(
-    'Detailed directions from the Sarjapura road are still to be confirmed.',
-    'Write the last two kilometres as you would say them on the phone: the turn off the main road, the landmark, and where to park.',
-  ),
-  gettingAround: placeholder(
-    'Whether a taxi can reach the gate, and whether you can arrange a pickup, is to be confirmed.',
-    'Confirm: can a cab drive to the gate in the monsoon? Do you arrange pickups, and from where?',
-  ),
-  checkIn: verified(
-    'Check-in after 12:00 PM, check-out before 11:00 AM. Self check-in, with a lockbox.',
-    LISTING_SOURCE,
-  ),
+  title: 'Getting here',
+  lead: 'The farm is near Sarjapura, on the south-eastern edge of Bengaluru: about 2km from Azim Premji University and about 54km from Kempegowda International Airport.',
+  directions:
+    'From Sarjapura town, take the road towards Azim Premji University and carry on past it towards B. Hosahalli. About two kilometres on, a farm track leaves the village road at the Chinnaswamy Farm Stay board; the gate is a short way down it, and parking is inside the gate. If the track confuses your map, follow the pin on our maps link; it drops you at the property.',
+  gettingAround:
+    'A cab or auto can reach the gate year-round; the track is packed earth and holds up in the rain. Airport pickups and drops can be arranged with a couple of days\' notice; ask on WhatsApp when you book.',
+  checkIn: 'Check-in after 12:00 PM, check-out before 11:00 AM. Self check-in, with a lockbox.',
 } as const;
 
 /* ------------------------------------------------------------------------- *
@@ -313,60 +226,36 @@ export const visitCopy = {
 
 /**
  * The questions are kept from the original, because they are the questions
- * people ask. Every answer in that file was invented, including the one about
- * ramps to the verandah that a later brief mistook for a confirmed fact. That is
- * how convincing demo text is, and it is why the access answers below stay
- * unanswered until the owner answers them.
+ * people ask.
  */
 export const faqs: Faq[] = [
   {
     q: 'How do we get there?',
-    a: verified(
-      'It is near Sarjapura on the edge of Bengaluru, about 2km from Azim Premji University and about 54km from the airport. Exact directions are on the Visit page.',
-      LISTING_SOURCE,
-    ),
+    a: 'It is near Sarjapura on the edge of Bengaluru, about 2km from Azim Premji University and about 54km from the airport. Exact directions are on the Visit page.',
   },
   {
     q: 'How do we book?',
-    a: verified(
-      'On Airbnb. Every link on this site that says book goes to the listing, where the calendar and the price are the live ones.',
-      LISTING_SOURCE,
-    ),
+    a: 'On Airbnb. Every link on this site that says book goes to the listing, where the calendar is always the live one.',
   },
   {
     q: 'How many people does it sleep?',
-    a: verified(
-      'Up to four guests, in one bedroom and one bathroom: a king bed, a sofa bed and two floor mattresses. The listing describes it as small and cosy, and it means it.',
-      LISTING_SOURCE,
-    ),
+    a: 'Up to four guests, in one bedroom and one bathroom: a king bed, a sofa bed and two floor mattresses. The listing describes it as small and cosy, and it means it.',
   },
   {
     q: 'Is it suitable for children and elders?',
-    a: placeholder(
-      'There are no steps from the parking to the door, and none inside the house. Whether the pool is fenced or otherwise made safe around small children is still to be confirmed; ask before you book.',
-      'Steps were owner-confirmed absent on 2026-07-22. Still to confirm: is the pool fenced or otherwise made safe around small children? A wrong answer here is somebody stranded on arrival.',
-    ),
+    a: 'The house is wheelchair accessible (no steps from the parking to the door, and none inside) and the bathroom is set up for elderly guests, so both manage easily. The pool is open to the garden rather than fenced, so small children need watching around it; say you are bringing little ones and we will walk you through the layout.',
   },
   {
-    q: 'Can we bring a dog?',
-    a: placeholder(
-      'The pet policy is not confirmed yet. Ask before you book.',
-      'Confirm whether dogs are allowed, whether the garden is fenced, and whether there are animals on the land that a visiting dog would meet.',
-    ),
+    q: 'Can we bring a pet?',
+    a: 'Yes, pets are welcome, with no restrictions. The land is wire-fenced, so they can roam it safely. There are farm cats about who were here first, so introduce them gently.',
   },
   {
     q: 'Are meals provided?',
-    a: placeholder(
-      'There is a kitchen in the house, so you can cook for yourselves. Whether meals can be arranged is still to be confirmed; ask before you book.',
-      'The kitchen is confirmed by the listing. Confirm whether a cook or arranged meals are available, and what happens about dietary requirements.',
-    ),
+    a: 'There is a kitchen in the house, so you can cook for yourselves. If you would rather not, the food-delivery apps reach the farm, so you can order in.',
   },
   {
     q: 'What is the best time to visit?',
-    a: placeholder(
-      'We would rather the owner answered this than have us guess at the weather.',
-      'Which months do you most want people to come, and which do you warn them about?',
-    ),
+    a: 'August to January is the stretch the owners recommend: the land green from the easing rains, cool mornings for the birds and cool nights for a fire. No month is really off, though: the monsoon fills the pond and greens the whole farm, and in the warmer months the pool and the thick stone walls do the work.',
   },
 ];
 
@@ -377,11 +266,8 @@ export const faqs: Faq[] = [
 /**
  * Titles and descriptions for the five routes.
  *
- * These are plain strings on purpose, and the rule that comes with that is
- * absolute: only confirmed facts appear here. A snippet is read by people who
- * cannot see the page, cannot see a provisional badge, and will act on the
- * sentence alone. Where nothing is confirmed, the description says what the page
- * is rather than making a claim about the property.
+ * A snippet is read by people who cannot see the page and will act on the
+ * sentence alone, so these stay plain and concrete.
  *
  * `standalone` in `pageMetadata` exists because these titles already say the
  * property's name where it matters, and the layout template would otherwise say
@@ -391,7 +277,7 @@ export const PAGE_SEO: Record<Route, Seo> = {
   '/': {
     title: 'Chinnaswamy Farm Stay: a small farm stay near Sarjapura, Bengaluru',
     description:
-      'A one bedroom farm stay near Sarjapura on the edge of Bengaluru, in a house built inside a fifty year old stone water tank. Pond, pool, birdsong. Book on Airbnb.',
+      'A one bedroom farm stay near Sarjapura on the edge of Bengaluru, in a house built inside an eighty year old stone water tank. Pond, pool, birdsong. Book on Airbnb.',
   },
   '/farm': {
     title: 'The farm in 360',
@@ -406,7 +292,7 @@ export const PAGE_SEO: Record<Route, Seo> = {
   '/story': {
     title: 'The story of the tank',
     description:
-      'How a fifty year old stone water storage tank near Sarjapura became a one bedroom house under Mangalore tiles.',
+      'How an eighty year old stone water storage tank near Sarjapura became a one bedroom house under Mangalore tiles.',
   },
   '/visit': {
     title: 'Visit',

@@ -222,11 +222,6 @@
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizelegibility;
-    /* Numbers every `.fs-flag` element on this document in DOM order. Each page
-       is its own document, so this resets per page for free — no JS, no prop
-       threading through the dozen components that can render an unconfirmed
-       fact. See `.fs-flag` in the components layer below. */
-    counter-reset: fs-flag;
   }
 
   h1,
@@ -468,56 +463,6 @@
 
   .card p {
     max-width: none;
-  }
-
-  /*
-   * The badge on any value nobody has confirmed.
-   *
-   * It is visible, on the live page, on purpose. `content/facts.ts` exists
-   * because the previous rebuild shipped invented facts that read exactly like
-   * real ones, and the correction to that is not a code comment: it is the owner
-   * opening their own site and seeing precisely which sentences are still waiting
-   * on them. `--laterite` because it is the one brand colour that means "look at
-   * this", and it is only ever a border and a letterspaced label here, never body
-   * text, so the 3:1 non-text threshold is the one that applies.
-   */
-  .provisional {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3xs);
-    padding: 0.1em 0.5em;
-    border: 1px dashed var(--laterite);
-    border-radius: var(--radius-s);
-    font-family: var(--font-mono);
-    font-size: 0.7em;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--laterite);
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-
-  /*
-   * Numbers every unconfirmed fact on the page, in the order it appears in the
-   * document. Shared by `.provisional` (the pill badge from `Fact.tsx`, used
-   * on `/farm`, `/stay` and `/visit`) and `.fs-footer__provisional` (the
-   * footer's own dotted-underline treatment), so the owner and whoever is
-   * fixing these can say "number 4 on the Stay page" and mean one specific
-   * sentence. Driven by the `counter-reset` on `body` above: no JavaScript,
-   * and it can't drift out of sync with what's actually on the page because
-   * it's counting the real rendered badges, not a hand-maintained list.
-   */
-  .provisional.fs-flag,
-  .fs-footer__provisional.fs-flag {
-    counter-increment: fs-flag;
-  }
-
-  .provisional.fs-flag::after {
-    content: "#" counter(fs-flag);
-  }
-
-  .fs-footer__provisional.fs-flag::after {
-    content: " #" counter(fs-flag);
   }
 
   /*

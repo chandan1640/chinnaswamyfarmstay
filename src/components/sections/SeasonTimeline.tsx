@@ -11,13 +11,6 @@
  * `<ol>` is what tells a screen reader "3 of 4" rather than leaving the visitor
  * to infer it from a line drawn in CSS.
  *
- * TWO OF THE FOUR ARE BLANK, and they say so. Dawn and dusk carry real copy
- * because the listing confirms what they rest on: birds at the man-made pond, a
- * fireplace in the house. Monsoon and harvest are placeholders, because what a
- * farm does across its year is precisely the thing you cannot infer from an
- * accommodation listing. The original site filled all four with flooded paddy
- * and coffee in flower, none of which anyone has confirmed grows here.
- *
  * The connector line is `aria-hidden` and drawn with a border on the list item,
  * not an element: a decorative rule should not be a node anybody can land on.
  *
@@ -25,8 +18,6 @@
  */
 
 import { seasons } from '@/content/manifest';
-
-import { FactText } from './Fact';
 
 export default function SeasonTimeline({
   variant = 'strip',
@@ -60,13 +51,9 @@ export default function SeasonTimeline({
               </span>
             </p>
 
-            <h3 className="card-title mt-[var(--space-2xs)]">
-              <FactText fact={season.title} />
-            </h3>
+            <h3 className="card-title mt-[var(--space-2xs)]">{season.title}</h3>
 
-            <p className="mt-[var(--space-2xs)] text-ink-muted">
-              <FactText fact={season.body} />
-            </p>
+            <p className="mt-[var(--space-2xs)] text-ink-muted">{season.body}</p>
           </li>
         ))}
       </ol>
@@ -84,13 +71,9 @@ export default function SeasonTimeline({
             </span>
           </p>
 
-          <h3 className="card-title">
-            <FactText fact={season.title} />
-          </h3>
+          <h3 className="card-title">{season.title}</h3>
 
-          <p className="text-ink-muted">
-            <FactText fact={season.body} />
-          </p>
+          <p className="text-ink-muted">{season.body}</p>
         </li>
       ))}
     </ol>

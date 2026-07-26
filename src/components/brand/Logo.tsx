@@ -4,7 +4,7 @@
  * The mark is `public/logo.png`, the farm's own badge art (an A-frame cabin
  * among pines, arched like an enamel travel patch). It is a raster photo of a
  * fixed design, not a themeable drawing, so unlike the sun-and-paddy glyph it
- * replaced it does not recolour with the hour — its ink is baked into the
+ * replaced it does not recolour with the hour; its ink is baked into the
  * badge itself.
  *
  * ACCESSIBLE NAMING. The `full` variant renders the property's name as real

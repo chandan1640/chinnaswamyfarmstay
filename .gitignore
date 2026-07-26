@@ -43,3 +43,6 @@ next-env.d.ts
 # local-only notes, not for the public repo
 NEEDED-INFO.md
 PANORAMA-SHOOT.md
+
+# stray installer download, not a site asset
+/public/nvm-setup.exe

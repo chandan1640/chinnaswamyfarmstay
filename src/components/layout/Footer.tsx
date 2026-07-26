@@ -2,29 +2,14 @@
  * The foot of every page: where the farm is, how to reach it, and the two
  * listings. Quiet and typographic, as the original was.
  *
- * READ THIS BEFORE ADDING A LINE TO IT. Almost nothing in a farm-stay footer is
- * knowable from an Airbnb listing, and almost everything in this one is
- * therefore a `placeholder`: the postal address, the phone number, the email,
- * the coordinates, the Instagram handle. The previous rebuild ran on a recovered
- * content file whose invented address and phone number (`+91 90000 00000`) read
- * as real, and it got three quarters of the way to launch on them. So:
+ * The address, phone and coordinates are owner-confirmed (July 2026). There is
+ * no public email address, so no email line: a fabricated one would route real
+ * enquiries to nobody.
  *
- *   Every factual field arrives here as a `Fact` and is rendered through
- *   `FactText`, which marks a placeholder with a dotted underline, a `title`
- *   carrying the instruction to the owner, and a screen-reader "to be
- *   confirmed". Nothing is quietly dropped, because "step-free access: to be
- *   confirmed" is something a guest can act on and silence reads as "no".
- *
- *   AN UNCONFIRMED VALUE IS NEVER MADE INTO A LINK. `mailto:` and `tel:` are
- *   only emitted for a `verified` address or number; a placeholder renders as
- *   text. A link that opens a mail client addressed to "Email address to be
- *   confirmed" is worse than no link, and a phone link is worse still: it dials.
- *
- *   THERE IS NO MAP LINK. Not one built from coordinates, and not one built from
- *   the address. `CONTACT.mapsUrl` is an empty placeholder precisely so that it
- *   renders as nothing rather than as a link pointing at open country. Do not
- *   reconstruct it from `CONTACT.coordinates`: those are unconfirmed too, and
- *   Airbnb deliberately offsets an unbooked listing's pin.
+ * THE MAP LINK LIVES IN `ContactPanel`, not here. The coordinates line at the
+ * base of the footer is a quiet typographic signature, kept as plain text on
+ * purpose; the guest who needs to navigate gets the `CONTACT.mapsUrl` link on
+ * the visit page, where the directions are.
  *
  * The phase legend at the bottom is the one decorative thing here, ported from
  * the original. It names the four hours in English and Kannada with a swatch of
@@ -36,7 +21,6 @@ import Link from 'next/link';
 
 import Logo from '@/components/brand/Logo';
 import AirbnbCta from '@/components/ui/AirbnbCta';
-import { isPlaceholder, type Fact } from '@/content/facts';
 import { HOUSES, HOUSE_ORDER } from '@/content/houses';
 import { NAV } from '@/content/nav';
 import { CONTACT, SITE } from '@/content/site';
@@ -141,20 +125,6 @@ const FOOTER_CSS = `
   border-radius: 2px;
 }
 
-/*
- * The provisional marker. A dotted underline is the long-standing convention
- * for "there is more to know about this word", it survives being read on a
- * phone, and it does not shout. \`text-decoration-color\` rather than a border so
- * it follows the text through a line wrap.
- */
-.fs-footer__provisional {
-  text-decoration: underline dotted;
-  text-decoration-color: var(--accent-fill);
-  text-underline-offset: 0.25em;
-  text-decoration-thickness: 1px;
-  cursor: help;
-}
-
 .fs-footer__ctas {
   display: flex;
   flex-direction: column;
@@ -255,35 +225,6 @@ const FOOTER_CSS = `
 }
 `;
 
-/**
- * Renders a fact, and says so when it is not one yet.
- *
- * The `title` carries the owner's instruction verbatim, so hovering the dotted
- * text on the live site says exactly what is needed. That is deliberate: the
- * person most likely to read this footer closely is the person who can fix it.
- */
-function FactText({ fact }: { fact: Fact<string> }) {
-  if (!isPlaceholder(fact)) return <>{fact.value}</>;
-  return (
-    <span className="fs-footer__provisional fs-flag" title={fact.note}>
-      {fact.value}
-      <span className="sr-only"> (to be confirmed)</span>
-    </span>
-  );
-}
-
-/*
- * Widened on purpose. Every one of these is a `Placeholder` today, and reading
- * `CONTACT.email` directly would narrow to that literal type, making the
- * `verified` branch below unreachable and a type error. Declaring them as
- * `Fact` keeps both branches alive, so the day the owner supplies a real email
- * address the footer starts linking it with no other edit.
- */
-const ADDRESS: Fact<string[]> = CONTACT.addressLines;
-const EMAIL: Fact<string> = CONTACT.email;
-const PHONE: Fact<string> = CONTACT.phone;
-const COORDINATES: Fact<string> = CONTACT.coordinates;
-
 export default function Footer() {
   /*
    * Every page here is statically generated, so this is the build year rather
@@ -308,40 +249,14 @@ export default function Footer() {
           <div className="fs-footer__col">
             <h2 className="fs-footer__heading">Find us</h2>
             <address className="fs-footer__address">
-              {isPlaceholder(ADDRESS) ? (
-                <span className="fs-footer__provisional fs-flag" title={ADDRESS.note}>
-                  {ADDRESS.value.map((line) => (
-                    <span key={line} style={{ display: 'block' }}>
-                      {line}
-                    </span>
-                  ))}
-                  <span className="sr-only"> (to be confirmed)</span>
-                </span>
-              ) : (
-                ADDRESS.value.map((line) => <span key={line}>{line}</span>)
-              )}
+              {CONTACT.addressLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
             </address>
 
-            {/* Links only when the value is real. See the header comment. */}
-            {isPlaceholder(EMAIL) ? (
-              <span>
-                <FactText fact={EMAIL} />
-              </span>
-            ) : (
-              <a className="fs-footer__link" href={`mailto:${EMAIL.value}`}>
-                {EMAIL.value}
-              </a>
-            )}
-
-            {isPlaceholder(PHONE) ? (
-              <span>
-                <FactText fact={PHONE} />
-              </span>
-            ) : (
-              <a className="fs-footer__link" href={`tel:${PHONE.value.replace(/[^\d+]/g, '')}`}>
-                {PHONE.value}
-              </a>
-            )}
+            <a className="fs-footer__link" href={`tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`}>
+              {CONTACT.phone}
+            </a>
           </div>
 
           <nav className="fs-footer__col" aria-label="Footer">
@@ -401,10 +316,8 @@ export default function Footer() {
           <p>
             © {year} {SITE.name}
           </p>
-          {/* Not a map link, and never built into one. */}
-          <p>
-            <FactText fact={COORDINATES} />
-          </p>
+          {/* Plain text by design; the map link is ContactPanel's job. */}
+          <p>{CONTACT.coordinates}</p>
         </div>
       </footer>
     </>

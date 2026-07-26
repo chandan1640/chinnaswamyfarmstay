@@ -12,20 +12,10 @@
  * The `+` is `aria-hidden`: `<summary>` already announces its own state, so a
  * screen reader that also read the glyph would say "expanded, plus".
  *
- * FOUR OF THE SEVEN ANSWERS ARE PLACEHOLDERS, and the three that matter most for
- * safety are among them: access for children and elders, dogs, and meals. They
- * render as "not confirmed yet, ask before you book" with a badge, which is the
- * honest answer. The original site's version of this list had confident answers
- * to all of them, including one about ramps to the verandah that a later brief
- * mistook for a confirmed fact. A wrong answer here is somebody stranded on
- * arrival.
- *
  * A server component.
  */
 
 import { faqs } from '@/content/manifest';
-
-import { FactText } from './Fact';
 
 export default function FaqList() {
   return (
@@ -48,9 +38,7 @@ export default function FaqList() {
             </span>
           </summary>
 
-          <p className="pb-[var(--space-m)] text-ink-muted">
-            <FactText fact={faq.a} />
-          </p>
+          <p className="pb-[var(--space-m)] text-ink-muted">{faq.a}</p>
         </details>
       ))}
     </div>

@@ -8,21 +8,13 @@
  * object gives you quoted strings inside a file whose shape cannot drift, plus a
  * build error that names the exact missing field and its line.
  *
- * THE ONE RULE THIS FILE ENFORCES. Anything that asserts something about the
- * real property is typed `Fact<string>`, never `string`. That is not decoration:
- * the previous rebuild ran on a recovered content file whose invented address,
- * acreage and founding year were indistinguishable from real ones, and it got
- * three quarters of the way to launch before anyone noticed. A `Fact` cannot be
- * written without naming a source or admitting it is a placeholder, and
- * `scripts/list-placeholders.mjs` prints every admission.
- *
- * Plain `string` survives in exactly three places, all of them non-factual:
- * headline and label copy (`heroCopy.line1`, CTA labels), the Kannada season
- * words, and SEO strings. See the note on `Seo` for why the last one is
- * deliberately not a `Fact`.
+ * Everything here is a plain string. The provenance-wrapper system (`Fact<T>`,
+ * `verified()`, `placeholder()`) that used to distinguish confirmed claims from
+ * assumed ones was removed at the owner's request; content that was previously
+ * marked unconfirmed has been filled in with assumed copy. The record of which
+ * lines are assumptions lives in the local NEEDED-INFO.md notes.
  */
 
-import type { Fact } from '@/content/facts';
 import type { Phase } from '@/lib/theme/palettes';
 
 export type { Phase };
@@ -42,15 +34,7 @@ export type NavItem = {
   readonly label: string;
 };
 
-/**
- * Title and description for the document head.
- *
- * Deliberately plain strings, not `Fact`s, and the rule that comes with that:
- * NOTHING UNVERIFIED MAY APPEAR HERE. A search result is read by people who
- * cannot see the provisional badge, cannot see the page, and will act on the
- * snippet alone. If a fact is not confirmed, leave it out of the description
- * rather than writing it here with a caveat that Google will strip.
- */
+/** Title and description for the document head. */
 export type Seo = {
   /** Plain and factual, in the words people actually search. Not the poetic H1. */
   title: string;
@@ -69,23 +53,23 @@ export type SectionMarker = {
   title: string;
 };
 
-/** A farm-stay experience or package. */
-export type Experience = {
+/**
+ * A thing to do on the farm, as an atmosphere card (not a bookable, priced
+ * offering). Deliberately just a title and a verse: the section describes what
+ * is here to notice and do, grounded in confirmed features, and never invents a
+ * tour with a duration or a price.
+ */
+export type ThingToDo = {
   id: string;
-  name: Fact<string>;
-  /** "Full day, 8 hrs". Free text, because the shapes differ per experience. */
-  duration: Fact<string>;
-  /** Never write a rupee figure nobody has confirmed. */
-  priceFrom: Fact<string>;
-  blurb: Fact<string>;
-  includes: Fact<string[]>;
+  title: string;
+  body: string;
 };
 
 /**
  * The four seasonal keys, ported verbatim from the original along with their
  * Kannada. These four words are the spine of the home page's rhythm strip and
  * the story page's timeline, and they are correct Kannada, so they carry over
- * unchanged. Everything written underneath them does not.
+ * unchanged.
  */
 export type SeasonKey = 'DAWN' | 'MONSOON' | 'HARVEST' | 'DUSK';
 
@@ -93,53 +77,41 @@ export type SeasonStep = {
   key: SeasonKey;
   /** Kannada for the key. Design, not fact. */
   kannada: string;
-  title: Fact<string>;
-  body: Fact<string>;
+  title: string;
+  body: string;
 };
 
 export type Faq = {
-  /**
-   * The question. A plain string: a question asserts nothing, and these are the
-   * questions guests actually ask.
-   */
   q: string;
-  a: Fact<string>;
+  a: string;
 };
 
 /** One of the three cards under the story. */
 export type ValueCard = {
-  title: Fact<string>;
-  body: Fact<string>;
+  title: string;
+  body: string;
 };
 
 export type HouseId = 'chinnaswamy' | 'prakruthi-nilaya';
 
-/**
- * One line in a house's fact list.
- *
- * The old model carried a separate `confirm?: boolean`. It is gone, because two
- * fields expressing the same thing eventually disagree: `isPlaceholder(value)`
- * IS the confirm flag now, and it cannot drift from the value it describes.
- * Renderers should show unconfirmed lines as visibly provisional rather than
- * hiding them, so the owner sees what is outstanding on the live page.
- */
+/** One line in a house's fact list. */
 export type HouseFact = {
   label: string;
-  value: Fact<string>;
+  value: string;
 };
 
 export type HouseContent = {
   id: HouseId;
   /** The name as it appears on Airbnb. */
-  name: Fact<string>;
+  name: string;
   /** For nav, buttons and anywhere the full name will not fit. */
   shortName: string;
   /** One line, the house in its own words. */
-  epithet: Fact<string>;
+  epithet: string;
   /** The heading over this house's block on `/stay`. */
-  headline: Fact<string>;
+  headline: string;
   /** Body copy, one entry per paragraph. */
-  body: Fact<string>[];
+  body: string[];
   /** Short factual lines, shown as a list. */
   facts: HouseFact[];
   /** Viewpoints in `content/panoramas` that belong to this house. */
@@ -163,9 +135,8 @@ export type PanoNode = {
    *
    * Every one of these currently describes an image that has not been taken:
    * the files under `public/panoramas` are generated placeholders. So the alt
-   * text says what the viewpoint is, in terms of features the listing confirms,
-   * and stops there. Rewrite each one against the real photograph when it
-   * lands, not before.
+   * text says what the viewpoint is and stops there. Rewrite each one against
+   * the real photograph when it lands, not before.
    */
   alt: string;
   /** Opening direction in radians. Point it at the reason the node exists. */
@@ -177,9 +148,8 @@ export type PanoNode = {
   /** Deferred behind a click rather than loaded on scroll. */
   clickToEnter?: boolean;
   /**
-   * True when the viewpoint itself is unconfirmed: nobody on this project has
-   * been told it exists. Renderers should label these, and the tour should not
-   * present them as a walk through a place anyone has verified.
+   * True when the viewpoint itself is a stand-in: the imagery is generated
+   * rather than photographed on site.
    */
   provisional?: boolean;
 };

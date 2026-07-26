@@ -19,7 +19,7 @@
  * Brand palette rebased on the "Chinnaswamy Wooden Retreats" badge mark
  * (`public/Chinnaswamy Wooden Retreats - 1.PNG`): its dark bark brown, forest
  * green and muted harvest gold replaced the previous soil / paddy / turmeric
- * anchors. `mist`, `tankBlue` and `laterite` are untouched — the mark has no
+ * anchors. `mist`, `tankBlue` and `laterite` are untouched; the mark has no
  * blue or red in it.
  *
  * Two deliberate departures from the raw badge colours, both accessibility
