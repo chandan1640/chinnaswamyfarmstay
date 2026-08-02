@@ -8,19 +8,20 @@
  * and the price are the live ones.
  *
  * SAYING THERE IS MORE THAN ONE HOUSE. The owner looked at the site and asked
- * for the second house to be added, which was already on it (2026-08-02). The
- * page opened with a heading, a lead about Airbnb, and then a card three
- * paragraphs and nineteen fact rows tall, so the second house sat a long way
- * below the fold with nothing above it saying so. The three treatments below
- * are candidates for fixing that, and are TEMPORARY: once one is chosen the
- * other two, the `?houses=` switch and the dev switcher all come out, and this
- * route goes back to being static.
+ * for the second house to be added, which was already on it (2026-08-02). Two
+ * things caused that. The page opened with a heading, a lead about Airbnb, and
+ * then a card three paragraphs and nineteen fact rows tall, so the second house
+ * sat a long way below the fold with nothing above it saying so. And it was
+ * labelled "Prakruthi Nilaya", a name this project invented, rather than the
+ * tree house, which is what the owner calls it. The name is fixed in
+ * `content/houses`. The three treatments below are candidates for the other
+ * half, and are TEMPORARY: once one is chosen the other two, the `?houses=`
+ * switch and the dev switcher all come out, and this route goes back to static.
  *
- * WHAT THIS PAGE DOES NOT ASSERT. Almost everything said about Prakruthi Nilaya
- * is assumed rather than sourced, including that it is on the same land; see
- * the local NEEDED-INFO.md notes. The new copy here therefore counts the houses
- * and says they are listed separately on Airbnb, both of which are checkable,
- * and adds no claim about the land.
+ * WHAT THIS PAGE DOES NOT ASSERT. Nothing confirms the tree house stands on the
+ * same land; see the local NEEDED-INFO.md notes. The copy here therefore counts
+ * the houses and says they are listed separately on Airbnb, both of which are
+ * checkable, and adds no claim about the land.
  *
  * A server component. Nothing here is interactive except the outbound links.
  */

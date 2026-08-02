@@ -94,7 +94,9 @@ export function farmJsonLd(): WithContext<LodgingBusiness> {
 
     telephone: CONTACT.phone,
 
-    sameAs: AIRBNB_LISTINGS.chinnaswamy,
+    // The property's own listing, which carries the property's name. The tree
+    // house's listing hangs off its own `containsPlace` entry, not off here.
+    sameAs: AIRBNB_LISTINGS['tank-house'],
 
     containsPlace: HOUSE_ORDER.map(accommodationFor),
   };

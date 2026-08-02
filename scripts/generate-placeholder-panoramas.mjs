@@ -423,13 +423,16 @@ function buildPhaseColors(spec, brand, phase) {
  * direction the flat still is shot in: the reason the node exists.
  *
  * `treeDeg` and `hillDeg` are [base, variation] in degrees of elevation. The
- * Prakruthi nodes get a low treeline and tall ridges because that house sits
- * higher and its whole argument is the view over the canopy.
+ * tree house nodes get a low treeline and tall ridges. That was drawn when the
+ * house was believed to sit on higher ground with a view over the canopy, which
+ * nothing confirms: its listing mentions a balcony and a terrace and says
+ * nothing about an outlook. These are placeholders for a house nobody here has
+ * seen, and the shapes carry no more weight than that.
  *
  * `roofs` are gabled silhouettes: `[yaw, halfWidthDeg, bodyDeg, gableDeg]`. They
  * carry the geography of the place, which is the part that actually needs
  * checking by eye. Grove entry sees both roofs at once, the verandah sees one
- * roof filling half the sky, and the Prakruthi view sees a single roof far below.
+ * roof filling half the sky, and the tree house view sees a single roof below.
  */
 const NODES = [
   {
@@ -484,7 +487,7 @@ const NODES = [
   },
   {
     // The approach to the second house, still under trees, roof coming into view.
-    id: 'prakruthi-approach',
+    id: 'tree-house-approach',
     seed: 505,
     sunYaw: -0.9,
     heroYaw: -0.55,
@@ -495,7 +498,7 @@ const NODES = [
   {
     // The payoff. Lowest treeline and tallest ridges on the property: this node
     // exists for the distance, and the one roof in it sits far below.
-    id: 'prakruthi-view',
+    id: 'tree-house-view',
     seed: 606,
     sunYaw: 2.9,
     heroYaw: 2.35,

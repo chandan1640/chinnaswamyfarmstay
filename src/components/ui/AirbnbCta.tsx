@@ -26,7 +26,7 @@
  * two of these on one page, so the house's short name is appended for screen
  * readers along with the new-tab warning. A caller whose visible label already
  * names the house passes `labelNamesHouse` and gets only the warning, because
- * "Prakruthi Nilaya. Prakruthi Nilaya. Opens Airbnb in a new tab." is what
+ * "Tree House. Tree House. Opens Airbnb in a new tab." is what
  * happens otherwise.
  */
 

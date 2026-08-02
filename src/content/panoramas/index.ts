@@ -26,10 +26,11 @@
  * the eighty year old stone water tank the house is built inside, the space under
  * its Mangalore tiles, and the infinity pool.
  *
- * THE LAST TWO ARE `provisional`. Nobody on this project has seen Prakruthi
- * Nilaya, or found its listing, or confirmed it stands on this land at all. They
- * are kept as nodes so the tour is built and tested against its real shape, and
- * flagged so no renderer presents them as a place we have walked.
+ * THE LAST TWO ARE `provisional`. Nobody on this project has seen the tree
+ * house. Its listing has since been found and read, so the fact rows on `/stay`
+ * are sourced, but nothing confirms it stands on this land or what it looks
+ * like. They are kept as nodes so the tour is built and tested against its real
+ * shape, and flagged so no renderer presents them as a place we have walked.
  *
  * NODE IDS ARE DIRECTORY NAMES under `public/panoramas`, and
  * `scripts/verify-panoramas.mjs` reads the ids straight out of this file with a
@@ -58,7 +59,7 @@ export const PANO_NODES: Record<string, PanoNode> = {
 
   'tank-outside': {
     id: 'tank-outside',
-    house: 'chinnaswamy',
+    house: 'tank-house',
     name: 'The tank, from outside',
     alt: 'Outside the stone walls of the eighty year old water storage tank that the house is built inside, with the Mangalore tile roof sitting over them. This viewpoint is a generated placeholder until the photograph is taken.',
     // Along the stone, which is the one thing here nobody else has.
@@ -73,7 +74,7 @@ export const PANO_NODES: Record<string, PanoNode> = {
 
   'tank-inside': {
     id: 'tank-inside',
-    house: 'chinnaswamy',
+    house: 'tank-house',
     name: 'Inside the tank',
     alt: 'Inside the house, within the old tank walls and under the Mangalore tiles: one bedroom, one bathroom, a kitchen and a fireplace, described by the listing as small and cosy. This viewpoint is a generated placeholder until the photograph is taken.',
     // Up into the tiles, which is the view that explains the whole building.
@@ -84,7 +85,7 @@ export const PANO_NODES: Record<string, PanoNode> = {
 
   pool: {
     id: 'pool',
-    house: 'chinnaswamy',
+    house: 'tank-house',
     name: 'The pool',
     alt: 'At the infinity pool listed among the property features, a few steps from the house. This viewpoint is a generated placeholder until the photograph is taken.',
     // Out over the lip of the pool, which is the reason an infinity pool exists.
@@ -92,33 +93,33 @@ export const PANO_NODES: Record<string, PanoNode> = {
     variants: [...PHASES],
     links: [
       { nodeId: 'tank-outside', yaw: 0.26, label: 'Back to the house' },
-      { nodeId: 'prakruthi-approach', yaw: 2.05, label: 'On to the second house' },
+      { nodeId: 'tree-house-approach', yaw: 2.05, label: 'On to the second house' },
       { nodeId: 'pond', yaw: 5.74, label: 'Down to the pond' },
     ],
   },
 
-  'prakruthi-approach': {
-    id: 'prakruthi-approach',
-    house: 'prakruthi-nilaya',
-    name: 'The second house: the approach',
-    alt: 'A placeholder viewpoint for the second house, Prakruthi Nilaya. The photograph has not been taken, and nothing about this house, including whether it stands on this land, has been confirmed.',
+  'tree-house-approach': {
+    id: 'tree-house-approach',
+    house: 'tree-house',
+    name: 'The tree house: the approach',
+    alt: 'A placeholder viewpoint for the second house, the one the owner calls the tree house. The photograph has not been taken, and nothing about how this house looks, including whether it stands on this land, has been confirmed.',
     defaultYaw: 0.75,
     variants: [...PHASES],
     links: [
-      { nodeId: 'prakruthi-view', yaw: 1.3, label: 'Round to the view' },
+      { nodeId: 'tree-house-view', yaw: 1.3, label: 'Round to the view' },
       { nodeId: 'pool', yaw: 5.19, label: 'Back to the pool' },
     ],
     provisional: true,
   },
 
-  'prakruthi-view': {
-    id: 'prakruthi-view',
-    house: 'prakruthi-nilaya',
-    name: 'The second house: the view',
-    alt: 'A placeholder viewpoint for the view from the second house. We were told once that it is the better one, and that has never been checked, so this image stands in for a photograph nobody has taken.',
+  'tree-house-view': {
+    id: 'tree-house-view',
+    house: 'tree-house',
+    name: 'The tree house: the view',
+    alt: 'A placeholder viewpoint for the view from the second house. Its listing mentions a balcony and a terrace and says nothing about what they look out on, so this image stands in for a photograph nobody has taken.',
     defaultYaw: 1.05,
     variants: [...PHASES],
-    links: [{ nodeId: 'prakruthi-approach', yaw: 4.44, label: 'Back to the approach' }],
+    links: [{ nodeId: 'tree-house-approach', yaw: 4.44, label: 'Back to the approach' }],
     /**
      * The furthest node from the entry, and the heaviest one. Deferring it
      * behind a click keeps a full panorama off the wire for the visitors who
@@ -142,6 +143,6 @@ export const PANO_ORDER: string[] = [
   'tank-outside',
   'tank-inside',
   'pool',
-  'prakruthi-approach',
-  'prakruthi-view',
+  'tree-house-approach',
+  'tree-house-view',
 ];

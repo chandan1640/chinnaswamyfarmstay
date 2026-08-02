@@ -92,7 +92,12 @@ export type ValueCard = {
   body: string;
 };
 
-export type HouseId = 'chinnaswamy' | 'prakruthi-nilaya';
+/**
+ * The two houses, keyed by what the owner calls them (2026-08-02): the tank
+ * house and the tree house. The second was called `prakruthi-nilaya` until
+ * then, after a name this project invented and the owner does not use.
+ */
+export type HouseId = 'tank-house' | 'tree-house';
 
 /** One line in a house's fact list. */
 export type HouseFact = {
