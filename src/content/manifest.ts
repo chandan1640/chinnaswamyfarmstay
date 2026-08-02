@@ -17,6 +17,7 @@
  * against the owner's answers.
  */
 
+import { houseCountWord, houseNameList } from '@/content/houses';
 import type {
   Faq,
   Route,
@@ -26,6 +27,9 @@ import type {
   ThingToDo,
   ValueCard,
 } from '@/content/types';
+
+/** For the one place a counted word has to open a sentence. */
+const sentenceCase = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
 
 /* ------------------------------------------------------------------------- *
  * Home: the hero
@@ -198,12 +202,42 @@ export const storyCopy = {
  * Home: the closing call to action
  * ------------------------------------------------------------------------- */
 
+/**
+ * The title used to read "One bedroom, one bathroom, and a pond", which is a
+ * description of the tank house and of nothing else: a visitor who read the
+ * home page's closing block came away thinking the property was one house.
+ * That is exactly the misreading the owner had (2026-08-02), so the heading now
+ * counts the houses instead of describing one of them.
+ */
 export const closingCta = {
   eyebrow: 'Near Sarjapura, Bengaluru',
-  title: 'One bedroom, one bathroom, and a pond',
+  title: `${sentenceCase(houseCountWord())} houses, one small farm`,
   sub: 'Booking happens on Airbnb, where the calendar is always the current one.',
   primary: 'Plan your stay',
   secondary: 'How to find us',
+} as const;
+
+/* ------------------------------------------------------------------------- *
+ * Stay: saying, above the fold, that there is more than one house
+ * ------------------------------------------------------------------------- */
+
+/**
+ * `/stay` used `closingCta.sub` as its lead, which says where booking happens
+ * and not how many houses there are to book. The page then opens with a card so
+ * tall (three paragraphs and a nineteen-row fact list) that on a phone the
+ * second house is a long scroll below the fold with nothing pointing at it.
+ *
+ * Both leads below therefore do the counting, and neither asserts anything the
+ * listings do not: the count and the names are read off `HOUSE_ORDER`, so a
+ * third house corrects these sentences by being added.
+ */
+export const stayIntro = {
+  /** For the variants that carry a jump index; the index names the houses. */
+  lead: `There are ${houseCountWord()} houses here, listed separately on Airbnb. Booking happens there, where the calendar is always the current one.`,
+  /** For the copy-only variant, which has to name them itself. */
+  leadNamesHouses: `There are ${houseCountWord()} houses here: ${houseNameList()}. Each is listed separately on Airbnb, and booking happens there, where the calendar is always the current one.`,
+  /** The label on the link from the foot of one house's card to the next. */
+  nextHouse: 'Next house',
 } as const;
 
 /* ------------------------------------------------------------------------- *

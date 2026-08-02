@@ -19,8 +19,49 @@ export const HOUSE_ORDER: HouseId[] = ['chinnaswamy', 'prakruthi-nilaya'];
  * Both houses are sections of `/stay` rather than routes of their own. Kept as
  * a function so that promoting either to `/stay/[house]` later is one edit here
  * rather than a search for hardcoded fragments.
+ *
+ * `houseAnchor` is the fragment on its own, for a link from `/stay` to itself.
+ * A bare `#id` is a same-document navigation whatever the query string is;
+ * `/stay#id` is only same-document when the query happens to match, so an
+ * in-page jump built out of `houseHref` reloads the page the moment anything
+ * puts a parameter on the URL.
  */
-export const houseHref = (id: HouseId): string => `/stay#${id}`;
+export const houseAnchor = (id: HouseId): string => `#${id}`;
+export const houseHref = (id: HouseId): string => `/stay${houseAnchor(id)}`;
+
+/**
+ * The bilingual numeral each house is introduced by, mirroring the seasons
+ * timeline's code + Kannada pair. It is positional, which is why it lives
+ * beside `HOUSE_ORDER` rather than in a house's own content: it says
+ * which-of-the-set, not anything about the house.
+ *
+ * Three entries for two houses, deliberately. A third is expected, and
+ * `houseOrdinal` returns `undefined` past the end rather than reading off it.
+ */
+export const HOUSE_ORDINALS = [
+  { code: 'ONE', kannada: 'ಒಂದು' },
+  { code: 'TWO', kannada: 'ಎರಡು' },
+  { code: 'THREE', kannada: 'ಮೂರು' },
+] as const;
+
+export type HouseOrdinal = (typeof HOUSE_ORDINALS)[number];
+
+export const houseOrdinal = (index: number): HouseOrdinal | undefined => HOUSE_ORDINALS[index];
+
+/**
+ * "two", for prose that counts the houses. Taken from the ordinals rather than
+ * written down anywhere, so the day a third house is added no sentence on the
+ * site is left claiming there are two.
+ */
+export const houseCountWord = (): string =>
+  (houseOrdinal(HOUSE_ORDER.length - 1)?.code ?? String(HOUSE_ORDER.length)).toLowerCase();
+
+/** "Chinnaswamy and Prakruthi Nilaya". Grows a serial comma at three. */
+export const houseNameList = (): string => {
+  const names = HOUSE_ORDER.map((id) => HOUSES[id].shortName);
+  if (names.length < 2) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+};
 
 export const HOUSES: Record<HouseId, HouseContent> = {
   chinnaswamy: {
