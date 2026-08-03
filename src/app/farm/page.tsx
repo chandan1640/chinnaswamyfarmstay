@@ -1,16 +1,21 @@
 /**
  * The Farm. The 360 walk.
  *
- * THIS ROUTE REPLACES THE GALLERY. The original site had six routes, one of them
- * a photo grid with time-of-day filter chips and a lightbox. A walkable panorama
- * and a photo grid are two answers to the same question ("what does it actually
- * look like"), and the panorama is the better one, so this page is where you go
- * to SEE the place and the grid is gone. That is why the tour gets the whole
- * viewport below a short header rather than sitting as one figure among many.
+ * THE TOUR, THEN THE PHOTOGRAPHS. The original site had a photo grid with
+ * time-of-day filter chips and a lightbox. It was deleted on the argument that a
+ * walkable panorama and a photo grid answer the same question ("what does it
+ * actually look like") and the panorama answers it better. That argument was
+ * right in principle and wrong in fact: every panorama here is generated
+ * placeholder art, and the page said so in a notice while 62 real photographs of
+ * the property sat unused in `public/airbnb-photos`.
+ *
+ * So the photographs are back, under the tour and under that notice, grouped by
+ * house and otherwise unadorned: no headings over them, no captions under them,
+ * no filter chips, no lightbox. The tour still gets the viewport first, and when
+ * real panoramas land it will deserve it.
  *
  * The header is deliberately thin: a marker, a title, one paragraph of
- * instruction, one line of mono hint. Everything else on this page is the thing
- * itself.
+ * instruction, one line of mono hint.
  *
  * `PanoramaViewer` is a client component that holds `dynamic(..., { ssr: false })`
  * and an intersection gate. THIS PAGE STAYS A SERVER COMPONENT because of that
@@ -28,9 +33,8 @@ import type { Metadata } from 'next';
 
 import PanoramaViewer from '@/components/panorama/PanoramaViewer';
 import PhotoGrid from '@/components/sections/PhotoGrid';
-import ViewpointPhotos from '@/components/sections/ViewpointPhotos';
 import SectionMarker from '@/components/ui/SectionMarker';
-import { PAGE_SEO, farmIntro, farmPhotos } from '@/content/manifest';
+import { PAGE_SEO, farmIntro } from '@/content/manifest';
 import { pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/farm', ...PAGE_SEO['/farm'] });
@@ -81,29 +85,14 @@ export default function FarmPage() {
       </section>
 
       {/*
-       * The answer to that notice. Sits immediately under it on purpose: a
-       * visitor who has just been told the tour is drawn should not have to
-       * scroll to find out what the place actually looks like.
+       * The photographs sit immediately under the placeholder notice on
+       * purpose: a visitor who has just been told the tour is drawn should not
+       * have to scroll to find out what the place actually looks like. No
+       * heading and no lead over them, and no captions under them: each house's
+       * name heads its own group and the photographs do the rest. The section
+       * carries an `aria-label` because it has no visible heading of its own.
        */}
-      <section className="section shell" aria-labelledby="farm-viewpoints">
-        <SectionMarker code="NOON" kannada="ಮಧ್ಯಾಹ್ನ" label="Photographs" />
-
-        <h2 id="farm-viewpoints" className="section-title mt-[var(--space-m)]">
-          {farmPhotos.viewpointsTitle}
-        </h2>
-        <p className="lead">{farmPhotos.viewpointsLead}</p>
-
-        <div className="mt-[var(--space-l)]">
-          <ViewpointPhotos />
-        </div>
-      </section>
-
-      <section className="section shell" aria-labelledby="farm-photos">
-        <h2 id="farm-photos" className="section-title">
-          {farmPhotos.restTitle}
-        </h2>
-        <p className="lead">{farmPhotos.restLead}</p>
-
+      <section className="section shell" aria-label="Photographs of the two houses">
         <PhotoGrid />
       </section>
     </>

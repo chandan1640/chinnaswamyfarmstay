@@ -138,18 +138,13 @@ export type HouseContent = {
 export type Photo = {
   /** Path under `public`, from the site root. */
   src: string;
-  /** Which house's land it was taken on. */
+  /** Which house's land it was taken on. Also how the page groups them. */
   house: HouseId;
-  /** What is in the frame, for anyone who cannot see it. Never decorative. */
-  alt: string;
-  /** Shown under the image. Shorter than the alt, and may be omitted. */
-  caption?: string;
   /**
-   * The `PanoNode` this photograph shows the real version of, if any. This is
-   * the whole point of the strip on `/farm`: every panorama on the site is
-   * generated placeholder art, and this is the photograph of the same place.
+   * What is in the frame, for anyone who cannot see it. Never decorative, and
+   * never rendered: the photographs on `/farm` carry no visible captions.
    */
-  panoNodeId?: string;
+  alt: string;
 };
 
 /** A single 360 viewpoint. */

@@ -93,21 +93,6 @@ export const farmIntro = {
     'The panoramas below are placeholders. The photographs have not been taken yet.',
 } as const;
 
-/**
- * The photograph sections on `/farm`.
- *
- * The strip exists to answer the imagery notice directly: the tour above it is
- * generated art, and these are the same places as they actually are. Saying so
- * plainly is better than letting a visitor work out that one set is invented.
- */
-export const farmPhotos = {
-  viewpointsTitle: 'The same places, photographed',
-  viewpointsLead:
-    'The tour above is drawn, not shot. These are the real thing, in the order the walk visits them: the listings’ own photographs of each viewpoint. Where a viewpoint has no photograph, the frame says so.',
-  restTitle: 'The rest of it',
-  restLead:
-    'Both houses, from their Airbnb listings. The tank house is the one the tour walks; the tree house has no tour at all, and these are the only pictures of it here.',
-} as const;
 
 /* ------------------------------------------------------------------------- *
  * Things to do
