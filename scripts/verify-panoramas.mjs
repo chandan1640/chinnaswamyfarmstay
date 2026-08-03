@@ -48,12 +48,12 @@ const PHASES = ['dawn', 'noon', 'dusk', 'night'];
  * the ids are meant to look like.
  */
 const GENERATOR_NODE_IDS = [
-  'grove-entry',
-  'chinnaswamy-verandah',
-  'chinnaswamy-courtyard',
-  'old-path',
-  'prakruthi-deck',
-  'prakruthi-view',
+  'pond',
+  'tank-outside',
+  'tank-inside',
+  'pool',
+  'tree-house-approach',
+  'tree-house-view',
 ];
 
 /** A node id is lowercase, digits and hyphens. Anything else is not one. */

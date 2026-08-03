@@ -19,17 +19,17 @@ import type { HouseId } from '@/content/types';
 
 /** Booking links by house. Read by `AirbnbCta` and by the JSON-LD `sameAs`. */
 export const AIRBNB_LISTINGS: Record<HouseId, string> = {
-  chinnaswamy: 'https://www.airbnb.co.in/rooms/1405445302282631372',
+  'tank-house': 'https://www.airbnb.co.in/rooms/1405445302282631372',
   /**
-   * Linked by room id, deliberately, not by the `/h/prakruthinilaya` vanity slug.
+   * Linked by room id, deliberately, not by a vanity slug.
    *
-   * This listing's title changes, and it is currently published as "Farm House
-   * Bangalore" rather than as Prakruthi Nilaya. A vanity slug is derived from
-   * the title, so it breaks on the next rename. The numeric room id does not.
-   * For the same reason, the name this site gives the house is our own (see
-   * `HOUSES`) and is never read from the live listing title.
+   * This listing's title changes, and is currently published as "Farm House
+   * Bangalore" rather than as anything with "tree house" in it. A vanity slug is
+   * derived from the title, so it breaks on the next rename. The numeric room id
+   * does not. For the same reason the name this site gives the house is the
+   * owner's own word for it (see `HOUSES`) and is never read off the listing.
    */
-  'prakruthi-nilaya': 'https://www.airbnb.co.in/rooms/598228914902452982',
+  'tree-house': 'https://www.airbnb.co.in/rooms/598228914902452982',
 };
 
 /**

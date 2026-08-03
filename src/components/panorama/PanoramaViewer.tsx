@@ -76,7 +76,7 @@ export default function PanoramaViewer({
 
   // The heaviest node on the site is deferred behind a deliberate press rather
   // than behind scrolling past it, so the visitors who never reach the end of
-  // the Prakruthi branch never pay for its panorama. Nothing else may preload
+  // the tree house branch never pay for its panorama. Nothing else may preload
   // it either: see `clickToEnter` in content/panoramas.
   const gated = node.clickToEnter === true;
   const mounted = gated ? entered : inView;

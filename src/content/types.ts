@@ -92,7 +92,12 @@ export type ValueCard = {
   body: string;
 };
 
-export type HouseId = 'chinnaswamy' | 'prakruthi-nilaya';
+/**
+ * The two houses, keyed by what the owner calls them (2026-08-02): the tank
+ * house and the tree house. The second was called `prakruthi-nilaya` until
+ * then, after a name this project invented and the owner does not use.
+ */
+export type HouseId = 'tank-house' | 'tree-house';
 
 /** One line in a house's fact list. */
 export type HouseFact = {
@@ -120,6 +125,26 @@ export type HouseContent = {
   startNodeId: string;
   /** Key into `SITE.airbnb`. The URL itself lives in exactly one file. */
   airbnb: HouseId;
+};
+
+/**
+ * One photograph the site actually shows.
+ *
+ * `public/airbnb-photos/<house>/` holds more than this: every image on each
+ * listing was pulled down as source material. A photo appears here only once
+ * somebody has looked at it and written what is in it, because the alt text on
+ * this site is content and not a filename echoed back.
+ */
+export type Photo = {
+  /** Path under `public`, from the site root. */
+  src: string;
+  /** Which house's land it was taken on. Also how the page groups them. */
+  house: HouseId;
+  /**
+   * What is in the frame, for anyone who cannot see it. Never decorative, and
+   * never rendered: the photographs on `/farm` carry no visible captions.
+   */
+  alt: string;
 };
 
 /** A single 360 viewpoint. */

@@ -150,9 +150,9 @@ function buildArrowElement(link: VirtualTourLink): HTMLElement {
  * The whole property, every time.
  *
  * Both house pages mount the same six node graph and differ only in
- * `startNodeId`. That is the point of the site: someone who arrived on Prakruthi
- * Nilaya can walk down the old path and end up on the Chinnaswamy verandah
- * without going back to a menu.
+ * `startNodeId`. That is the point of the site: someone who arrived on the tree
+ * house can walk back past the pool and end up inside the tank without going
+ * back to a menu.
  */
 function buildTourNodes(phase: Phase, tier: TextureTier): VirtualTourNode[] {
   return PANO_ORDER.map((id) => {

@@ -39,10 +39,11 @@ const FOOTER_CSS = `
 
 .fs-footer__inner {
   display: grid;
-  /* Book gets extra share, not an equal 1fr: "Prakruthi Nilaya" is the
-     longest house name and needs the room to stay one line (see
-     .fs-footer__ctas .fs-cta below) so its pill doesn't wrap and balloon
-     taller than the one above it. */
+  /* Book gets extra share, not an equal 1fr: the house names sit in pills
+     that must stay one line (see .fs-footer__ctas .fs-cta below), or one
+     wraps and balloons taller than the one above it. The names are short
+     now ("Tank House", "Tree House"), so this has slack; keep it, because
+     the next rename is not ours to make. */
   grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
   gap: 4rem 2.5rem;
   width: 100%;
