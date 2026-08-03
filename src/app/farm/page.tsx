@@ -27,8 +27,10 @@
 import type { Metadata } from 'next';
 
 import PanoramaViewer from '@/components/panorama/PanoramaViewer';
+import PhotoGrid from '@/components/sections/PhotoGrid';
+import ViewpointPhotos from '@/components/sections/ViewpointPhotos';
 import SectionMarker from '@/components/ui/SectionMarker';
-import { PAGE_SEO, farmIntro } from '@/content/manifest';
+import { PAGE_SEO, farmIntro, farmPhotos } from '@/content/manifest';
 import { pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/farm', ...PAGE_SEO['/farm'] });
@@ -76,6 +78,33 @@ export default function FarmPage() {
         {farmIntro.imageryNotice ? (
           <p className="shell mt-[var(--space-m)] text-ink-muted">{farmIntro.imageryNotice}</p>
         ) : null}
+      </section>
+
+      {/*
+       * The answer to that notice. Sits immediately under it on purpose: a
+       * visitor who has just been told the tour is drawn should not have to
+       * scroll to find out what the place actually looks like.
+       */}
+      <section className="section shell" aria-labelledby="farm-viewpoints">
+        <SectionMarker code="NOON" kannada="ಮಧ್ಯಾಹ್ನ" label="Photographs" />
+
+        <h2 id="farm-viewpoints" className="section-title mt-[var(--space-m)]">
+          {farmPhotos.viewpointsTitle}
+        </h2>
+        <p className="lead">{farmPhotos.viewpointsLead}</p>
+
+        <div className="mt-[var(--space-l)]">
+          <ViewpointPhotos />
+        </div>
+      </section>
+
+      <section className="section shell" aria-labelledby="farm-photos">
+        <h2 id="farm-photos" className="section-title">
+          {farmPhotos.restTitle}
+        </h2>
+        <p className="lead">{farmPhotos.restLead}</p>
+
+        <PhotoGrid />
       </section>
     </>
   );

@@ -127,6 +127,31 @@ export type HouseContent = {
   airbnb: HouseId;
 };
 
+/**
+ * One photograph the site actually shows.
+ *
+ * `public/airbnb-photos/<house>/` holds more than this: every image on each
+ * listing was pulled down as source material. A photo appears here only once
+ * somebody has looked at it and written what is in it, because the alt text on
+ * this site is content and not a filename echoed back.
+ */
+export type Photo = {
+  /** Path under `public`, from the site root. */
+  src: string;
+  /** Which house's land it was taken on. */
+  house: HouseId;
+  /** What is in the frame, for anyone who cannot see it. Never decorative. */
+  alt: string;
+  /** Shown under the image. Shorter than the alt, and may be omitted. */
+  caption?: string;
+  /**
+   * The `PanoNode` this photograph shows the real version of, if any. This is
+   * the whole point of the strip on `/farm`: every panorama on the site is
+   * generated placeholder art, and this is the photograph of the same place.
+   */
+  panoNodeId?: string;
+};
+
 /** A single 360 viewpoint. */
 export type PanoNode = {
   /** Also the directory name under `public/panoramas`. Keep them identical. */
