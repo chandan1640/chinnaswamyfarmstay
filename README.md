@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chinnaswamy Farm Stay
 
-## Getting Started
+The site for a small family-run farm stay near Sarjapura, on the south-eastern
+edge of Bengaluru. Two houses on one farm: the Tank House, built inside an eighty
+year old stone water tank, and the Tree House. Booking happens on Airbnb.
 
-First, run the development server:
+Production: <https://www.chinnaswamyfarm.in> (the apex 308s here; `SITE.url` in
+`src/content/site.ts` must always name the host that answers 200, or every
+canonical points at a redirect)
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run check    # tsc, eslint, stylelint, design tokens, vitest
+npm run build    # runs the prebuild asset gates first
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it is put together
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js App Router, React 19, Tailwind v4, no database and no backend. Five
+static routes, and every word on them lives in `src/content` rather than in JSX,
+so copy changes never touch a component.
 
-## Learn More
+- `src/content/` is the whole site as typed data: `site.ts` (identity, address,
+  the two Airbnb URLs), `manifest.ts` (page copy, FAQs, per-route titles and
+  descriptions), `houses.ts`, `photos.ts`, `og.ts`, `nav.ts`.
+- `src/lib/theme/` drives "The Land at Every Hour": the page moves through dawn,
+  noon, dusk and night, and the palette is generated into CSS and into a blocking
+  boot script so the correct hour is painted before React hydrates.
+- `src/lib/seo/jsonld.ts` is the entire SEO surface: per-route metadata and the
+  structured-data graph.
+- `src/components/panorama/` is the 360 tour on `/farm`.
 
-To learn more about Next.js, take a look at the following resources:
+### Generated assets
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Three scripts write files that are committed, and each has a `--check` mode that
+runs in `prebuild`, so a missing or wrong-sized asset fails the build instead of
+shipping:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script | Writes | Gate |
+| --- | --- | --- |
+| `npm run gen:og` | `public/og/*.jpg`, 1200x630 share cards | `gen:og -- --check` |
+| `npm run gen:icons` | `apple-icon.png`, `public/icons/*` | `gen:icons -- --check` |
+| `npm run gen:boot` | the inline theme boot script | `gen:boot -- --check` |
+| `npm run verify:panos` | nothing; asserts panorama files exist | runs directly |
 
-## Deploy on Vercel
+## Two things to know before editing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Nothing on this site claims a fact nobody checked.** There is no rating and no
+price in the copy or in the structured data, and unverified details are left out
+rather than guessed at. `src/lib/seo/jsonld.test.ts` enforces the machine-readable
+half of that: it fails if `aggregateRating`, `priceRange` or `offers` appear in
+the graph. If one of those tests fails, the question is not how to satisfy it but
+where the number came from.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**The panoramas are placeholders.** Everything under `public/panoramas/` is
+generated art, and `/farm` says so on the page. When the real photography lands,
+empty `farmIntro.imageryNotice` in `src/content/manifest.ts`. The photographs in
+`public/airbnb-photos/` are real, and the fourteen with hand-written alt text in
+`src/content/photos.ts` are the ones the site actually shows.

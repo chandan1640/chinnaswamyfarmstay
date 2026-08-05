@@ -23,7 +23,8 @@ import SeasonTimeline from '@/components/sections/SeasonTimeline';
 import SectionMarker from '@/components/ui/SectionMarker';
 import ValueList from '@/components/sections/ValueList';
 import { PAGE_SEO, sectionMarkers, storyCopy } from '@/content/manifest';
-import { pageMetadata } from '@/lib/seo/jsonld';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/story', ...PAGE_SEO['/story'] });
 
@@ -32,6 +33,8 @@ export default function StoryPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('/story')} />
+
       <header className="page-head shell">
         <p className="eyebrow">{storyCopy.eyebrow}</p>
 

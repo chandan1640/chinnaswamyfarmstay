@@ -310,9 +310,20 @@ export const faqs: Faq[] = [
  */
 export const PAGE_SEO: Record<Route, Seo> = {
   '/': {
-    title: 'Chinnaswamy Farm Stay: a small farm stay near Sarjapura, Bengaluru',
+    /*
+     * 47 characters, where the old one was 66 and lost "Bengaluru" to the
+     * ellipsis. "a small farm stay" went because the name already ends in Farm
+     * Stay, so it was spending a quarter of the visible title saying it twice.
+     * Both place names now survive truncation, which is what people search.
+     */
+    title: 'Chinnaswamy Farm Stay near Sarjapura, Bengaluru',
+    /*
+     * "Two houses", not "a one bedroom farm stay". That phrasing was written
+     * before the second house was established and outlived it, which put the
+     * snippet in the search results at odds with the page's own closing line.
+     */
     description:
-      'A one bedroom farm stay near Sarjapura on the edge of Bengaluru, in a house built inside an eighty year old stone water tank. Pond, pool, birdsong. Book on Airbnb.',
+      'A small farm stay near Sarjapura, outside Bengaluru: two houses, one built inside an eighty year old stone water tank. Pond, orchard, birdsong. Book on Airbnb.',
   },
   '/farm': {
     title: 'The farm in 360',

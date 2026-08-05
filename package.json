@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run verify:panos && npm run gen:boot -- --check && npm run check:tokens",
+    "prebuild": "npm run verify:panos && npm run gen:og -- --check && npm run gen:icons -- --check && npm run gen:boot -- --check && npm run check:tokens",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -14,6 +14,8 @@
     "check": "tsc --noEmit && npm run lint && npm run lint:css && npm run check:tokens && npm run test:run",
     "gen:boot": "node scripts/build-boot-theme.mjs",
     "gen:panos": "node scripts/generate-placeholder-panoramas.mjs",
+    "gen:og": "node scripts/build-og-images.mjs",
+    "gen:icons": "node scripts/build-icons.mjs",
     "verify:panos": "node scripts/verify-panoramas.mjs",
     "check:tokens": "node scripts/check-tokens.mjs"
   },

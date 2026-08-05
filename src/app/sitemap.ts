@@ -16,21 +16,35 @@
  * honestly: the home page is the entry point, `/stay` is the page that matters
  * commercially, and none of it changes often.
  *
- * `SITE.url` is still the reserved `.example` placeholder domain, so every URL
- * in this file currently points somewhere that cannot resolve. That is the
- * intended failure mode: a sitemap of invented URLs on a plausible real domain
- * would be far worse than one that obviously has not been configured yet.
+ * IMAGES, AND WHY ONLY ONE ROUTE HAS THEM
+ *
+ * `/farm` is the only route that renders photographs, so it is the only route
+ * that lists any. An image sitemap is a claim that these pictures are on this
+ * page, and Google treats it that way; padding the other four with the share
+ * cards from `content/og` would be listing images that are in the `<head>` and
+ * nowhere in the document. Those are already declared as `og:image` and do not
+ * want indexing as page content besides.
+ *
+ * The panoramas are also left out, deliberately. Every file under
+ * `public/panoramas` is generated placeholder art, and an equirectangular
+ * projection is unreadable as a picture anyway: a crawler that indexed one
+ * would be offering searchers a smeared band of sky. Revisit when the real
+ * photography lands.
  */
 
 import type { MetadataRoute } from 'next';
 
 import { ROUTES } from '@/content/nav';
+import { FARM_PHOTOS } from '@/content/photos';
 import { SITE } from '@/content/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const farmImages = FARM_PHOTOS.map((photo) => `${SITE.url}${photo.src}`);
+
   return ROUTES.map((route) => ({
     url: route === '/' ? SITE.url : `${SITE.url}${route}`,
     changeFrequency: 'yearly',
     priority: route === '/' ? 1 : route === '/stay' ? 0.9 : 0.7,
+    ...(route === '/farm' ? { images: farmImages } : {}),
   }));
 }

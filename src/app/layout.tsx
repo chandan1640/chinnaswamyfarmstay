@@ -39,6 +39,7 @@ import Footer from '@/components/layout/Footer';
 import Nav from '@/components/layout/Nav';
 import ThemeProvider from '@/components/theme/ThemeProvider';
 import TimeControl from '@/components/theme/TimeControl';
+import { OG_DEFAULT, OG_HEIGHT, OG_WIDTH } from '@/content/og';
 import { SITE } from '@/content/site';
 import { BOOT_SCRIPT } from '@/lib/theme/boot.generated';
 import { PALETTES } from '@/lib/theme/palettes';
@@ -81,10 +82,10 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   /*
-   * Every relative URL in every route's metadata (canonicals, `og:url`) is
-   * resolved against this. `SITE.url` is still a placeholder reserved domain:
-   * see the note in `content/site`. It has to be absolute and it has to parse, which is
-   * why that placeholder is a real `.example` URL rather than an empty string.
+   * Every relative URL in every route's metadata (canonicals, `og:url`,
+   * `og:image`) is resolved against this, which is why those can be written as
+   * bare paths everywhere else. `new URL` throws on a malformed origin, so a
+   * broken `SITE.url` fails the build rather than shipping relative canonicals.
    */
   metadataBase: new URL(SITE.url),
   title: {
@@ -111,13 +112,29 @@ export const metadata: Metadata = {
     title: SITE.name,
     description: SITE.tagline,
     url: '/',
+    /*
+     * The routes that are not routes still get shared: a 404 pasted into a chat,
+     * an error page caught by a crawler. They inherit this card rather than
+     * unfurling as a bare grey rectangle.
+     */
+    images: [
+      { url: OG_DEFAULT.url, width: OG_WIDTH, height: OG_HEIGHT, alt: OG_DEFAULT.alt },
+    ],
   },
-  twitter: { card: 'summary' },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
   /*
-   * The one phone number this site will ever carry is currently a placeholder,
-   * and Safari autolinks any run of digits, so "about 54km from the airport"
-   * becomes a blue tappable link in the middle of a sentence. Off.
+   * Search Console is verified by DNS TXT on chinnaswamyfarm.in, which survives
+   * a redeploy and does not put a token in the repository. If that is ever
+   * swapped for the meta-tag method, the key goes here:
+   *   verification: { google: '<token>' },
+   */
+  /*
+   * Safari autolinks any run of digits it reads as a number or an address, so
+   * "about 54km from the airport" and "B. Hosahalli, Sarjapura" both turn blue
+   * and tappable in the middle of a sentence. The one real phone number on this
+   * site is already a deliberate `tel:` link in the footer and the contact
+   * panel, so nothing is lost by turning the guessing off.
    */
   formatDetection: { telephone: false, address: false },
 };

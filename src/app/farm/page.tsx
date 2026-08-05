@@ -35,7 +35,8 @@ import PanoramaViewer from '@/components/panorama/PanoramaViewer';
 import PhotoGrid from '@/components/sections/PhotoGrid';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, farmIntro } from '@/content/manifest';
-import { pageMetadata } from '@/lib/seo/jsonld';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/farm', ...PAGE_SEO['/farm'] });
 
@@ -45,6 +46,7 @@ const START_NODE_ID = 'pond';
 export default function FarmPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('/farm')} />
       <header className="page-head shell">
         {/*
          * No `code`, so this marker follows the live hour rather than being
