@@ -4,7 +4,9 @@ The site for a small family-run farm stay near Sarjapura, on the south-eastern
 edge of Bengaluru. Two houses on one farm: the Tank House, built inside an eighty
 year old stone water tank, and the Tree House. Booking happens on Airbnb.
 
-Production: <https://chinnaswamyfarm.in>
+Production: <https://www.chinnaswamyfarm.in> (the apex 308s here; `SITE.url` in
+`src/content/site.ts` must always name the host that answers 200, or every
+canonical points at a redirect)
 
 ## Running it
 

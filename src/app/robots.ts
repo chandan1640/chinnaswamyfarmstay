@@ -17,8 +17,8 @@
  * asserted in `lib/seo/jsonld.test.ts` rather than trusted.
  *
  * `host` is a Yandex extension rather than part of the spec. It is harmless to
- * the crawlers that ignore it and states the canonical host to the one that
- * does, which is worth a line given `www` is expected to redirect here.
+ * the crawlers that ignore it and names the canonical host to the one that
+ * does, which is worth a line given the apex redirects to `www`.
  */
 
 import type { MetadataRoute } from 'next';

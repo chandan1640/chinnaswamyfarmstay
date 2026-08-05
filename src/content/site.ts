@@ -50,11 +50,17 @@ export const SITE = {
    * Origin with no trailing slash. Callers concatenate a path onto it, so a
    * trailing slash here would produce `//farm` on every canonical.
    *
-   * Apex, not `www`. The host is expected to 301 `www.chinnaswamyfarm.in` here
-   * rather than serve both, because two hosts answering for the same bytes is
-   * two pages competing for one ranking.
+   * `www`, and it has to be `www`, because that is the host Vercel actually
+   * serves: `chinnaswamyfarm.in` answers 308 and redirects here. This string is
+   * every canonical, every `og:url`, all five sitemap entries and every JSON-LD
+   * `@id`, and a canonical that redirects is not a canonical. Search Console
+   * files those as "Page with redirect" and picks its own instead.
+   *
+   * So if the apex is ever made primary in the Vercel project, change this line
+   * in the same sitting. Checking which way round it is takes one command:
+   *   curl -sI https://chinnaswamyfarm.in | head -1
    */
-  url: 'https://chinnaswamyfarm.in',
+  url: 'https://www.chinnaswamyfarm.in',
   airbnb: AIRBNB_LISTINGS,
   /** Indian English. Used for `og:locale` and the `<html lang>` attribute. */
   locale: 'en_IN',
