@@ -10,9 +10,10 @@
  * normalised to `.com`, because a redirect that works today is not a thing to
  * bet a booking on.
  *
- * `SITE.url` is still the reserved `.example` domain: the production domain has
- * not been decided, and `.example` (RFC 2606) can never resolve to somebody
- * else's site. Set it before launch or every canonical URL points nowhere.
+ * `SITE.url` is the production origin, confirmed by the owner on 2026-08-05.
+ * Every canonical, `og:url`, sitemap entry, the `Sitemap:` line in robots.txt
+ * and every JSON-LD `@id` is built from it, so it is the one string in this
+ * repository that cannot be wrong. `jsonld.test.ts` asserts its shape.
  */
 
 import type { HouseId } from '@/content/types';
@@ -46,10 +47,14 @@ export const SITE = {
   /** Where it is, in the words a person would use. Not an address. */
   locality: 'near Sarjapura, Bengaluru, Karnataka',
   /**
-   * Origin with no trailing slash. Callers concatenate a path onto it.
-   * Still the reserved placeholder domain; see the header comment.
+   * Origin with no trailing slash. Callers concatenate a path onto it, so a
+   * trailing slash here would produce `//farm` on every canonical.
+   *
+   * Apex, not `www`. The host is expected to 301 `www.chinnaswamyfarm.in` here
+   * rather than serve both, because two hosts answering for the same bytes is
+   * two pages competing for one ranking.
    */
-  url: 'https://domain-to-be-confirmed.example',
+  url: 'https://chinnaswamyfarm.in',
   airbnb: AIRBNB_LISTINGS,
   /** Indian English. Used for `og:locale` and the `<html lang>` attribute. */
   locale: 'en_IN',

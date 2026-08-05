@@ -26,8 +26,9 @@ import ThingsToDo from '@/components/sections/ThingsToDo';
 import Reveal from '@/components/ui/Reveal';
 import SectionMarker from '@/components/ui/SectionMarker';
 import TourTeaser from '@/components/sections/TourTeaser';
+import JsonLd from '@/components/seo/JsonLd';
 import { PAGE_SEO, closingCta, sectionMarkers } from '@/content/manifest';
-import { farmJsonLd, pageMetadata } from '@/lib/seo/jsonld';
+import { homeJsonLd, pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
@@ -41,15 +42,12 @@ export default function HomePage() {
   return (
     <>
       {/*
-       * `dangerouslySetInnerHTML` is how you get unescaped JSON into a script
-       * tag, and it is safe here in the only sense that matters: every string in
-       * the graph comes from a typed module in this repository, none of it from
-       * a request, a URL or a database.
+       * The whole graph, and the only route that carries it: the `WebSite`, the
+       * farm as a `LodgingBusiness`, and the two houses hanging off it. Crawlers
+       * reconcile on `@id`, so repeating this on the inner routes would ship
+       * bytes to describe something already described.
        */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(farmJsonLd()) }}
-      />
+      <JsonLd data={homeJsonLd()} />
 
       <LandHero />
 

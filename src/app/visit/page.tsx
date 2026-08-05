@@ -23,13 +23,22 @@ import ContactPanel from '@/components/sections/ContactPanel';
 import FaqList from '@/components/sections/FaqList';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, visitCopy } from '@/content/manifest';
-import { pageMetadata } from '@/lib/seo/jsonld';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/visit', ...PAGE_SEO['/visit'] });
 
 export default function VisitPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('/visit')} />
+      {/*
+       * The same seven questions `FaqList` renders below, for the readers that
+       * are not people. This is the only route that carries them, because it is
+       * the only route that shows them.
+       */}
+      <JsonLd data={faqJsonLd()} />
+
       <header className="page-head shell">
         <SectionMarker label="Find your way here" />
 

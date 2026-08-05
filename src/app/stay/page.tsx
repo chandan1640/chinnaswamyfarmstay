@@ -34,7 +34,8 @@ import HouseIndex from '@/components/sections/HouseIndex';
 import ThingsToDo from '@/components/sections/ThingsToDo';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, sectionMarkers, stayIntro } from '@/content/manifest';
-import { pageMetadata } from '@/lib/seo/jsonld';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/stay', ...PAGE_SEO['/stay'] });
 
@@ -93,6 +94,8 @@ export default async function StayPage({
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('/stay')} />
+
       <header className="page-head shell">
         {process.env.NODE_ENV === 'development' && (
           <>
