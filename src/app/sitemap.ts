@@ -25,11 +25,8 @@
  * nowhere in the document. Those are already declared as `og:image` and do not
  * want indexing as page content besides.
  *
- * The panoramas are also left out, deliberately. Every file under
- * `public/panoramas` is generated placeholder art, and an equirectangular
- * projection is unreadable as a picture anyway: a crawler that indexed one
- * would be offering searchers a smeared band of sky. Revisit when the real
- * photography lands.
+ * The list grows on its own: it is derived from `FARM_PHOTOS`, so curating a
+ * photograph onto the page also offers it to Google Images.
  */
 
 import type { MetadataRoute } from 'next';

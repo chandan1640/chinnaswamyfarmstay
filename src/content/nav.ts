@@ -6,9 +6,9 @@
  * site into all three. It imports one type and nothing else, and it must stay
  * that way: no copy, no facts, no imports from `manifest` or `houses`.
  *
- * The original had six entries. `/gallery` is gone: the 360 tour on `/farm`
- * replaces it entirely, and a photo grid alongside a walkable panorama is two
- * answers to the same question.
+ * The original had six entries. `/gallery` is gone: `/farm` is the gallery
+ * now, and two routes of photographs would have been two answers to the same
+ * question.
  */
 
 import type { NavItem } from '@/content/types';

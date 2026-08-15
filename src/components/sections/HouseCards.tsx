@@ -16,55 +16,11 @@
  */
 
 import AirbnbCta from '@/components/ui/AirbnbCta';
-import { HOUSES, HOUSE_ORDER, houseAnchor, houseOrdinal } from '@/content/houses';
-import { stayIntro } from '@/content/manifest';
+import { HOUSES, HOUSE_ORDER, houseOrdinal } from '@/content/houses';
 
-const NEXT_HOUSE_CSS = `
-.fs-next-house {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2xs);
-  margin-top: var(--space-m);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  text-decoration: none;
-}
-
-.fs-next-house__name {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-
-.fs-next-house:focus-visible {
-  outline: 2.5px solid var(--accent);
-  outline-offset: 3px;
-}
-`;
-
-export type HouseCardsProps = {
-  /**
-   * Renders a link from the foot of each house to the next one down. The card
-   * above it is tall enough that a reader who scrolled past the index at the
-   * top of the page has no reminder there is anything below.
-   */
-  showNextLink?: boolean;
-};
-
-export default function HouseCards({ showNextLink = false }: HouseCardsProps) {
+export default function HouseCards() {
   return (
     <>
-      {showNextLink && (
-        <style
-          href="fs-next-house"
-          precedence="medium"
-          dangerouslySetInnerHTML={{ __html: NEXT_HOUSE_CSS }}
-        />
-      )}
-
       {/*
        * An ordered list, threaded like the seasons timeline: the left border on
        * each item is the connector line, and the `aria-hidden` dot punches
@@ -75,7 +31,6 @@ export default function HouseCards({ showNextLink = false }: HouseCardsProps) {
         {HOUSE_ORDER.map((id, index) => {
           const house = HOUSES[id];
           const ordinal = houseOrdinal(index);
-          const nextId = HOUSE_ORDER[index + 1];
 
           return (
             <li
@@ -149,12 +104,6 @@ export default function HouseCards({ showNextLink = false }: HouseCardsProps) {
                   </dl>
                 </div>
 
-                {showNextLink && nextId !== undefined && (
-                  <a className="fs-next-house" href={houseAnchor(nextId)}>
-                    {stayIntro.nextHouse}
-                    <span className="fs-next-house__name">{HOUSES[nextId].shortName}</span>
-                  </a>
-                )}
               </article>
             </li>
           );

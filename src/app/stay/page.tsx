@@ -13,10 +13,16 @@
  * then a card three paragraphs and nineteen fact rows tall, so the second house
  * sat a long way below the fold with nothing above it saying so. And it was
  * labelled "Prakruthi Nilaya", a name this project invented, rather than the
- * tree house, which is what the owner calls it. The name is fixed in
- * `content/houses`. The three treatments below are candidates for the other
- * half, and are TEMPORARY: once one is chosen the other two, the `?houses=`
- * switch and the dev switcher all come out, and this route goes back to static.
+ * tree house, which is what the owner calls it.
+ *
+ * THE ANSWER WAS THE JUMP INDEX. `HouseIndex` sits directly under the lead and
+ * names both houses above the fold, so the page says how many there are before
+ * it starts describing any of them. Two other treatments were built and compared
+ * behind a `?houses=` switch (a "next house" link at the foot of each card, and
+ * a lead that named the houses in prose instead of an index); this one was
+ * chosen and the other two were deleted. That switch read `searchParams`, which
+ * is the one thing that forces a route out of static rendering, so `/stay` was
+ * the only page on the site rendered per request. It is static again.
  *
  * WHAT THIS PAGE DOES NOT ASSERT. Nothing confirms the tree house stands on the
  * same land; see the local NEEDED-INFO.md notes. The copy here therefore counts
@@ -27,98 +33,23 @@
  */
 
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import HouseCards from '@/components/sections/HouseCards';
 import HouseIndex from '@/components/sections/HouseIndex';
 import ThingsToDo from '@/components/sections/ThingsToDo';
+import JsonLd from '@/components/seo/JsonLd';
 import SectionMarker from '@/components/ui/SectionMarker';
 import { PAGE_SEO, sectionMarkers, stayIntro } from '@/content/manifest';
-import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = pageMetadata({ path: '/stay', ...PAGE_SEO['/stay'] });
 
-/* --- TEMPORARY: the three candidate treatments ---------------------------- */
-
-const VARIANTS = ['index', 'next', 'copy'] as const;
-type Variant = (typeof VARIANTS)[number];
-
-const DEFAULT_VARIANT: Variant = 'index';
-
-/** What each `?houses=` value is, for the dev switcher's labels. */
-const VARIANT_LABELS: Record<Variant, string> = {
-  index: 'Jump index',
-  next: 'Index + next house',
-  copy: 'Copy only',
-};
-
-const isVariant = (value: string | undefined): value is Variant =>
-  VARIANTS.includes(value as Variant);
-
-const SWITCHER_CSS = `
-.fs-variant-switch {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2xs) var(--space-s);
-  margin-bottom: var(--space-m);
-  padding: var(--space-2xs) var(--space-s);
-  border: 1px dashed var(--hairline);
-  border-radius: var(--radius-m);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  color: var(--ink-muted);
-}
-
-.fs-variant-switch a { color: var(--accent); }
-
-.fs-variant-switch [aria-current="true"] {
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 600;
-}
-`;
-
-/* -------------------------------------------------------------------------- */
-
-export default async function StayPage({
-  searchParams,
-}: {
-  // A promise in Next 16. Reading it opts this route into dynamic rendering,
-  // which is the cost of the comparison and goes away with the switch.
-  searchParams: Promise<{ houses?: string }>;
-}) {
-  const { houses } = await searchParams;
-  const variant: Variant = isVariant(houses) ? houses : DEFAULT_VARIANT;
-
+export default function StayPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd('/stay')} />
 
       <header className="page-head shell">
-        {process.env.NODE_ENV === 'development' && (
-          <>
-            <style
-              href="fs-variant-switch"
-              precedence="medium"
-              dangerouslySetInnerHTML={{ __html: SWITCHER_CSS }}
-            />
-            <div className="fs-variant-switch">
-              <span>Candidate:</span>
-              {VARIANTS.map((candidate) => (
-                <Link
-                  key={candidate}
-                  href={`/stay?houses=${candidate}`}
-                  aria-current={candidate === variant}
-                >
-                  {VARIANT_LABELS[candidate]}
-                </Link>
-              ))}
-            </div>
-          </>
-        )}
-
         <SectionMarker label="Stay with us" />
 
         <h1 className="page-title mt-[var(--space-m)]">The houses</h1>
@@ -126,15 +57,15 @@ export default async function StayPage({
         {/*
          * The lead says the one thing a visitor most needs to know before two
          * blocks of house copy: how many houses there are, and that the booking
-         * happens somewhere else.
+         * happens somewhere else. The index below names them.
          */}
-        <p className="lead">{variant === 'copy' ? stayIntro.leadNamesHouses : stayIntro.lead}</p>
+        <p className="lead">{stayIntro.lead}</p>
 
-        {variant !== 'copy' && <HouseIndex />}
+        <HouseIndex />
       </header>
 
       <div className="shell">
-        <HouseCards showNextLink={variant === 'next'} />
+        <HouseCards />
       </div>
 
       <section className="section shell" aria-labelledby="stay-experiences">

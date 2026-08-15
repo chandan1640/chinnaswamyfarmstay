@@ -109,9 +109,6 @@ export const HOUSES: Record<HouseId, HouseContent> = {
       { label: 'Wi-Fi', value: 'Air Fibre, ~300 Mbps' },
       { label: 'Mobile network', value: 'Jio and Airtel both work well' },
     ],
-    /** The four confirmed-feature viewpoints. See `content/panoramas`. */
-    panoramaNodeIds: ['pond', 'tank-outside', 'tank-inside', 'pool'],
-    startNodeId: 'tank-outside',
     airbnb: 'tank-house',
   },
 
@@ -144,12 +141,6 @@ export const HOUSES: Record<HouseId, HouseContent> = {
       { label: 'Pets', value: 'Welcome, no restrictions; land is wire-fenced' },
       { label: 'Meals', value: 'Cook in the kitchen, or order in online' },
     ],
-    /**
-     * Both of these viewpoints are generated placeholders: the house has not
-     * been photographed yet. See `content/panoramas`.
-     */
-    panoramaNodeIds: ['tree-house-approach', 'tree-house-view'],
-    startNodeId: 'tree-house-approach',
     airbnb: 'tree-house',
   },
 };

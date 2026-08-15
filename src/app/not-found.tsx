@@ -57,14 +57,12 @@ export default function NotFound() {
       </nav>
 
       {/*
-       * The one broken link we can predict. The gallery route was removed in
-       * this rebuild and the 360 tour on `/farm` replaced it, so anybody who
-       * bookmarked it is one sentence away from what they wanted rather than
-       * staring at a list and guessing.
+       * The one broken link we can predict. The old `/gallery` route was removed
+       * in this rebuild, so anybody who bookmarked it is one sentence away from
+       * what they wanted rather than staring at a list and guessing.
        */}
       <p className="mt-[var(--space-l)] text-ink-muted">
-        Looking for the photo gallery? It has become a 360 walk you can turn
-        around in, on{' '}
+        Looking for the photographs? They are on{' '}
         <Link href="/farm" className="text-accent underline">
           The Farm
         </Link>

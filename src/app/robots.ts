@@ -6,10 +6,9 @@
  * farm stay that cannot be found in a search may as well not have a site, which
  * is the whole reason this rebuild moved to server rendering.
  *
- * `/panoramas/` is deliberately NOT disallowed. The equirectangular images are
- * the site's only pictures, and a crawler fetching one is a crawler that might
- * show it. They are served with a one-year immutable cache header (see
- * `next.config.ts`), so the bandwidth cost of being crawled is paid once.
+ * `/airbnb-photos/` is deliberately NOT disallowed. Those are the site's only
+ * pictures, a crawler fetching one is a crawler that might show it, and the
+ * `/farm` sitemap entry offers all 26 of them to Google Images by name.
  *
  * The sitemap URL has to be absolute per the robots.txt spec, so it is built
  * from `SITE.url` like every other absolute URL on the site. Get that origin

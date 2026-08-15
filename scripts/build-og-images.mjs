@@ -25,7 +25,7 @@
  * entry an explicit `position` rather than turning the heuristic on.
  *
  * It cannot live under `src/lib`: anything there is reachable from a client
- * bundle, where `node:fs` does not exist. And like `verify-panoramas.mjs` it
+ * bundle, where `node:fs` does not exist. And like `verify-photos.mjs` it
  * reads `og.ts` as text rather than importing it, because this is a plain ESM
  * script with no TypeScript loader available.
  *
@@ -59,7 +59,7 @@ const checkOnly = process.argv.includes('--check');
 /**
  * Pulls the `source` and `url` pairs out of `og.ts`.
  *
- * Same approach as `verify-panoramas.mjs`, and the same refusal: if the file is
+ * Same approach as `verify-photos.mjs`, and the same refusal: if the file is
  * missing or yields no cards, this fails and names the path it wanted. Silently
  * processing zero cards is a green run that proves nothing.
  */

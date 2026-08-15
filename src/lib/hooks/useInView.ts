@@ -1,7 +1,7 @@
 /**
  * A one-shot IntersectionObserver, expressed as a callback ref.
  *
- * This exists because almost every panorama on this site is below the fold by
+ * This exists because almost everything this observes is below the fold by
  * design: the narrative scrolls, and a viewpoint is the reward at the end of a
  * passage. Mounting all of them on load would fetch several hundred kilobytes of
  * viewer code and a WebGL context per node before the visitor has read a

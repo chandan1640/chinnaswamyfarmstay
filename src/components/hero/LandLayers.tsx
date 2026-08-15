@@ -5,10 +5,10 @@
  *
  * WHY THIS IS NOT WEBGL, AND THAT IS A DECISION RATHER THAN AN OVERSIGHT.
  * The site being restored drew these layers with react-three-fiber on a WebGL
- * canvas. The 360 tour already carries a WebGL dependency and it is lazy loaded
- * behind a poster; making the hero a SECOND WebGL surface would put three.js in
- * front of first paint on the landing route, for a picture that is three filled
- * paths and a handful of ellipses. This site's visitors are substantially on
+ * canvas. That would put three.js in front of first paint on the landing route,
+ * for a picture that is three filled paths and a handful of ellipses. (It used
+ * to be a second WebGL surface, after the 360 tour's; the tour is gone and
+ * three.js went with it, which makes this decision cheaper still.) This site's visitors are substantially on
  * mid-range Android over Indian mobile data, where that trade is not close. The
  * shapes below are a few hundred bytes of markup, they are in the server HTML,
  * and they recolour with the hour for free because their fills are theme tokens.

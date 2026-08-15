@@ -13,10 +13,10 @@
  *   site's headline rendered in the body sans-serif instead of Fraunces, and it
  *   looked deliberate.
  *
- *   The panorama tour styled its navigation arrows with `var(--fs-accent)`, a
- *   token deleted in the palette rewrite. The arrows rendered with no fill and
- *   no border: an invisible hotspot on a photograph, which is a tour you cannot
- *   navigate.
+ *   The 360 tour, since removed, styled its navigation arrows with
+ *   `var(--fs-accent)`, a token deleted in the palette rewrite. The arrows
+ *   rendered with no fill and no border: an invisible hotspot on a photograph,
+ *   which is a tour you cannot navigate.
  *
  * Stylelint would catch both, but only in `.css` files, and almost all of this
  * project's CSS lives in template literals inside `.tsx`. So this script reads
@@ -51,9 +51,6 @@ const EXTERNAL = new Set([
   '--tw-blur',
   '--tw-translate-x',
   '--tw-translate-y',
-  // Photo Sphere Viewer's own stylesheet.
-  '--psv-loader-color',
-  '--psv-navbar-height',
 ]);
 
 async function walk(dir) {

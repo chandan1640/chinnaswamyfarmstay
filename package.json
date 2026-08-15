@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run verify:panos && npm run gen:og -- --check && npm run gen:icons -- --check && npm run gen:boot -- --check && npm run check:tokens",
+    "prebuild": "npm run verify:photos && npm run gen:og -- --check && npm run gen:icons -- --check && npm run gen:boot -- --check && npm run check:tokens",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -13,16 +13,12 @@
     "test:run": "vitest run",
     "check": "tsc --noEmit && npm run lint && npm run lint:css && npm run check:tokens && npm run test:run",
     "gen:boot": "node scripts/build-boot-theme.mjs",
-    "gen:panos": "node scripts/generate-placeholder-panoramas.mjs",
     "gen:og": "node scripts/build-og-images.mjs",
     "gen:icons": "node scripts/build-icons.mjs",
-    "verify:panos": "node scripts/verify-panoramas.mjs",
+    "verify:photos": "node scripts/verify-photos.mjs",
     "check:tokens": "node scripts/check-tokens.mjs"
   },
   "dependencies": {
-    "@photo-sphere-viewer/core": "5.14.3",
-    "@photo-sphere-viewer/markers-plugin": "5.14.3",
-    "@photo-sphere-viewer/virtual-tour-plugin": "5.14.3",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4"

@@ -34,20 +34,19 @@ so copy changes never touch a component.
   boot script so the correct hour is painted before React hydrates.
 - `src/lib/seo/jsonld.ts` is the entire SEO surface: per-route metadata and the
   structured-data graph.
-- `src/components/panorama/` is the 360 tour on `/farm`.
+- `src/components/sections/PhotoGrid.tsx` is the gallery on `/farm`.
 
 ### Generated assets
 
-Three scripts write files that are committed, and each has a `--check` mode that
-runs in `prebuild`, so a missing or wrong-sized asset fails the build instead of
-shipping:
+Four scripts write or check committed assets, and each runs in `prebuild`, so a
+missing or wrong asset fails the build instead of shipping:
 
 | Script | Writes | Gate |
 | --- | --- | --- |
 | `npm run gen:og` | `public/og/*.jpg`, 1200x630 share cards | `gen:og -- --check` |
 | `npm run gen:icons` | `apple-icon.png`, `public/icons/*` | `gen:icons -- --check` |
 | `npm run gen:boot` | the inline theme boot script | `gen:boot -- --check` |
-| `npm run verify:panos` | nothing; asserts panorama files exist | runs directly |
+| `npm run verify:photos` | nothing; asserts photos exist and their declared dimensions match | runs directly |
 
 ## Two things to know before editing
 
@@ -58,8 +57,12 @@ half of that: it fails if `aggregateRating`, `priceRange` or `offers` appear in
 the graph. If one of those tests fails, the question is not how to satisfy it but
 where the number came from.
 
-**The panoramas are placeholders.** Everything under `public/panoramas/` is
-generated art, and `/farm` says so on the page. When the real photography lands,
-empty `farmIntro.imageryNotice` in `src/content/manifest.ts`. The photographs in
-`public/airbnb-photos/` are real, and the fourteen with hand-written alt text in
-`src/content/photos.ts` are the ones the site actually shows.
+**A photograph goes on the site only once somebody has opened it.** The alt text
+in `src/content/photos.ts` is content: it says what is in the frame and cannot be
+written from a filename. `public/airbnb-photos/` holds all 62 source images; the
+26 in `photos.ts` are the ones the site shows, ordered best-first within each
+house. Several are excluded on purpose and that file records why.
+
+There is no 360 tour any more, and rebuilding one needs real equirectangular
+imagery rather than phone panoramas. See `DEV-NOTES.md`, which is the fuller
+handover document: decisions, what is deliberately absent, and what is next.

@@ -9,8 +9,7 @@
  * WHAT IT READS. Items come from `content/nav`, never from a list written here.
  * That module is also what the sitemap and the 404 page read, so a route cannot
  * exist in the nav and be missing from the sitemap. Note there are five entries,
- * not the original's six: `/gallery` is gone, replaced by the 360 tour on
- * `/farm`.
+ * not the original's six: `/gallery` is gone, and `/farm` is the gallery now.
  *
  * THE MOBILE MENU IS A NATIVE `<dialog>`, and that is the whole point. A
  * hand-rolled panel needs a focus trap, an inert background, Escape handling and

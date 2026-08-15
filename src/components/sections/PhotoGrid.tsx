@@ -52,7 +52,7 @@ const GRID_CSS = `
 }
 `;
 
-function Group({ house }: { house: HouseId }) {
+function Group({ house, first }: { house: HouseId; first: boolean }) {
   const photos = FARM_PHOTOS.filter((p) => p.house === house);
   if (photos.length === 0) return null;
 
@@ -61,19 +61,38 @@ function Group({ house }: { house: HouseId }) {
       <h2 className="section-title">{HOUSES[house].name}</h2>
 
       <ul className="fs-photos">
-        {photos.map((photo) => (
+        {photos.map((photo, index) => {
+          /* Only the very first frame on the page, not the first of each group. */
+          const eager = first && index === 0;
+          return (
           <li key={photo.src}>
             <figure className="fs-photos__figure">
               <Image
                 src={photo.src}
                 alt={photo.alt}
-                width={1200}
-                height={900}
+                /*
+                 * The file's real size, off `photos.ts`. This used to be a
+                 * hardcoded 1200x900 for every photograph while the tree house
+                 * set is mostly 1200x800 and one entry was 1200x537. The figure
+                 * below is a fixed 4:3 box with `object-fit: cover`, so the lie
+                 * was not shifting the layout, but it put a wrong intrinsic
+                 * ratio on every `<img>` in the document and it would start
+                 * shifting the day that box stops being fixed.
+                 */
+                width={photo.width}
+                height={photo.height}
                 sizes="(max-width: 40rem) 100vw, (max-width: 70rem) 50vw, 33vw"
+                /*
+                 * The first photograph is the largest thing above the fold on
+                 * `/farm` now that the viewer is gone, so it is the LCP element
+                 * and must not be lazy. Everything after it stays lazy.
+                 */
+                priority={eager}
               />
             </figure>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </div>
   );
@@ -83,8 +102,8 @@ export default function PhotoGrid() {
   return (
     <>
       <style href="fs-photos" precedence="medium" dangerouslySetInnerHTML={{ __html: GRID_CSS }} />
-      {HOUSE_ORDER.map((id) => (
-        <Group key={id} house={id} />
+      {HOUSE_ORDER.map((id, index) => (
+        <Group key={id} house={id} first={index === 0} />
       ))}
     </>
   );

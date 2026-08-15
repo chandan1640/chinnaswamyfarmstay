@@ -201,7 +201,7 @@ describe('the light/dark hard cut', () => {
 describe('scrim', () => {
   it('keeps overlay text readable over the worst case backdrop', () => {
     /*
-     * A scrim is a translucent panel dropped over a panorama so a caption can be
+     * A scrim is a translucent panel dropped over an image so a caption can be
      * read against it. Contrast against a photograph is undefined, so the audit
      * uses the worst case a photograph can present: pure white. A blown-out sky
      * is exactly that, and it is the case where the least of the scrim's own
@@ -231,7 +231,7 @@ describe('scrim', () => {
   });
 
   it('is translucent in every phase', () => {
-    // A fully opaque scrim would hide the panorama it is supposed to sit on, and
+    // A fully opaque scrim would hide the image it is supposed to sit on, and
     // would also make the flatten() audit above meaningless.
     for (const phase of PHASES) {
       const scrim = PALETTES[phase].scrim;

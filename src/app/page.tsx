@@ -2,10 +2,9 @@
  * Home. The land at every hour.
  *
  * Five blocks, in the order the original site had them: the hero, a teaser for
- * the 360 tour, the things to do, the four seasons, and a closing call to
- * action. The one structural change is that the tour teaser now points at
- * `/farm` rather than at a photo gallery, because the gallery route is gone and
- * the panorama absorbed what it did.
+ * the photographs, the things to do, the four seasons, and a closing call to
+ * action. That second block was a teaser for a 360 tour until the tour was
+ * removed; it points at the same route, `/farm`, which is now the gallery.
  *
  * A SERVER COMPONENT, and every block below it is one too, except `LandHero`,
  * which owns its own client boundary for the WebGL land shapes. That is the
@@ -25,7 +24,7 @@ import SeasonTimeline from '@/components/sections/SeasonTimeline';
 import ThingsToDo from '@/components/sections/ThingsToDo';
 import Reveal from '@/components/ui/Reveal';
 import SectionMarker from '@/components/ui/SectionMarker';
-import TourTeaser from '@/components/sections/TourTeaser';
+import PhotoTeaser from '@/components/sections/PhotoTeaser';
 import JsonLd from '@/components/seo/JsonLd';
 import { PAGE_SEO, closingCta, sectionMarkers } from '@/content/manifest';
 import { homeJsonLd, pageMetadata } from '@/lib/seo/jsonld';
@@ -51,7 +50,7 @@ export default function HomePage() {
 
       <LandHero />
 
-      <TourTeaser />
+      <PhotoTeaser />
 
       <section className="section shell" aria-labelledby="home-experiences">
         <Reveal>

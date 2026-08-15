@@ -40,9 +40,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local-only notes, not for the public repo
+# local-only notes, not for the public repo.
+# (DEV-NOTES.md is deliberately NOT here: it is the committed handover doc.
+# NEEDED-INFO.md stays local because it records which sentences on the site are
+# assumptions, which is a working note rather than something to publish.)
 NEEDED-INFO.md
-PANORAMA-SHOOT.md
 
 # stray installer download, not a site asset
 /public/nvm-setup.exe
+
+.vercel
+.env*

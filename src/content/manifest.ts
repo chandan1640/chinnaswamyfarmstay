@@ -44,8 +44,13 @@ export const heroCopy = {
   eyebrow: 'Farmstay · Agritourism',
   line1: 'The Land',
   line2: 'at Every Hour',
-  sub: 'A small farm stay near Sarjapura, on the edge of Bengaluru. The house is built inside a stone water tank that stood here for eighty years, roofed now in Mangalore tiles. One bedroom, a pond the birds come to, and a pool.',
-  ctaPrimary: 'Walk the farmhouse',
+  /*
+   * "Two houses", because there are two. This said "One bedroom" until the
+   * second house was established, which left the hero describing less of the
+   * property than the closing line on the same page.
+   */
+  sub: 'A small farm stay near Sarjapura, on the edge of Bengaluru. One house is built inside a stone water tank that stood here for eighty years, roofed now in Mangalore tiles; the other stands up among the trees. Two houses, a pond the birds come to, and an orchard.',
+  ctaPrimary: 'See the houses',
   ctaSecondary: 'Plan your stay',
 } as const;
 
@@ -59,38 +64,34 @@ export const heroCopy = {
  * carries over. The titles are section labels, not claims.
  */
 export const sectionMarkers = {
-  tour: { code: 'DAWN', kannada: 'ಮುಂಜಾನೆ', title: 'Walk before you come' },
+  photos: { code: 'DAWN', kannada: 'ಮುಂಜಾನೆ', title: 'See it before you come' },
   thingsToDo: { code: 'NOON', kannada: 'ಮಧ್ಯಾಹ್ನ', title: 'Things to do' },
   seasons: { code: 'HARVEST', kannada: 'ಸುಗ್ಗಿ', title: 'The rhythm of the year' },
   story: { code: 'DUSK', kannada: 'ಸಂಜೆ', title: 'How this house happened' },
 } as const satisfies Record<string, SectionMarker>;
 
 /* ------------------------------------------------------------------------- *
- * Home: the 360 teaser, and /farm's intro
+ * Home: the photo teaser, and /farm's intro
  * ------------------------------------------------------------------------- */
 
-export const tourTeaser = {
-  heading: 'Stand inside the water tank and look up',
-  body: 'Drag to turn. Follow the arrows from the pond to the house, in under the tiles, and out to the pool. It is a small place and this is most of it, before you pack a bag.',
-  cta: 'Walk the farmhouse',
-  /** The still that sits beside the copy, captioned. */
-  stillCaption: 'The tank, from the pond',
-  badge: '360°',
+/**
+ * The block on the home page that sends people to the photographs.
+ *
+ * This was a teaser for a 360 tour until the tour was removed: the panoramas
+ * under `public/panoramas` were always generated placeholder art, and the
+ * photography that would have replaced them came back as phone panoramas, which
+ * are not spherical and cannot drive a viewer. See DEV-NOTES.md. What the page
+ * has instead is 26 real photographs, which is a better thing to point at.
+ */
+export const photoTeaser = {
+  heading: 'A house inside a water tank, and a house up among the trees',
+  body: 'Twenty-six photographs of both houses and the land they sit on: the brick and the tile, the rooms, the orchard and the pond. It is a small place and this is most of it, before you pack a bag.',
+  cta: 'See the photographs',
 } as const;
 
 export const farmIntro = {
-  title: 'A 360 walk through a very small farm',
-  lead: 'Start at the pond and move through the house and the water it used to hold. Drag to look around, and use the arrows to move between viewpoints.',
-  /** Interaction hint. `aria-hidden` in the layout: it repeats the lead. */
-  hint: 'Drag to look · Arrows to move',
-  /**
-   * Shown under the viewer while the imagery is generated placeholder art.
-   * Delete this line the day the real panoramas land, not before: a visitor who
-   * mistakes a placeholder gradient for the property has been misled by us.
-   * Set to an empty string to remove the notice; the page renders nothing then.
-   */
-  imageryNotice:
-    'The panoramas below are placeholders. The photographs have not been taken yet.',
+  title: 'The farm, in photographs',
+  lead: 'Both houses and the land around them: the tank house under its Mangalore tiles, the tree house up on its columns, the rooms in each, and the orchard and pond they share.',
 } as const;
 
 
@@ -233,12 +234,12 @@ export const closingCta = {
  * third house corrects these sentences by being added.
  */
 export const stayIntro = {
-  /** For the variants that carry a jump index; the index names the houses. */
+  /**
+   * The jump index directly below this names both houses, so the lead does not
+   * have to. (There were two other phrasings here for the two `?houses=`
+   * treatments that were never chosen; both are gone with the switch.)
+   */
   lead: `There are ${houseCountWord()} houses here, listed separately on Airbnb. Booking happens there, where the calendar is always the current one.`,
-  /** For the copy-only variant, which has to name them itself. */
-  leadNamesHouses: `There are ${houseCountWord()} houses here: ${houseNameList()}. Each is listed separately on Airbnb, and booking happens there, where the calendar is always the current one.`,
-  /** The label on the link from the foot of one house's card to the next. */
-  nextHouse: 'Next house',
 } as const;
 
 /* ------------------------------------------------------------------------- *
@@ -326,9 +327,9 @@ export const PAGE_SEO: Record<Route, Seo> = {
       'A small farm stay near Sarjapura, outside Bengaluru: two houses, one built inside an eighty year old stone water tank. Pond, orchard, birdsong. Book on Airbnb.',
   },
   '/farm': {
-    title: 'The farm in 360',
+    title: 'Photographs of the farm',
     description:
-      'A virtual walk around Chinnaswamy Farm Stay near Sarjapura: the pond, the stone tank the house is built inside, and the pool.',
+      'Photographs of both houses at Chinnaswamy Farm Stay near Sarjapura: the tank house in brick and Mangalore tile, the tree house on its columns, and the orchard.',
   },
   '/stay': {
     title: 'Stay',

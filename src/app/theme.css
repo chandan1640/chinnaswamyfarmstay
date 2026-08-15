@@ -33,7 +33,7 @@
  *
  * Not every token maps onto a Tailwind utility. The three sky stops, the two
  * light washes and the scrim are consumed directly as `var(--sky-top)` and
- * friends by `SkyLayer` and the panorama chrome, because a sky gradient stop is
+ * friends by `SkyLayer` and the nav's scrim, because a sky gradient stop is
  * not a background colour anybody would want a `bg-` utility for.
  */
 

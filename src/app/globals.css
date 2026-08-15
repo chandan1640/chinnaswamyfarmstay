@@ -266,7 +266,7 @@
    * component to opt out by accident. The fill and not the text accent: a ring is
    * a shape, so the 3:1 non-text threshold applies and the brand colour clears it
    * against every paper in the set. The offset is what keeps it legible on top of
-   * a panorama.
+   * a photograph.
    */
   :focus-visible {
     outline: 2.5px solid var(--accent-fill);

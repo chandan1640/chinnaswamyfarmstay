@@ -2,7 +2,7 @@
  * The shape of everything written on this site.
  *
  * Copy lives in typed TypeScript modules rather than MDX or a CMS. The layouts
- * here are bespoke (a four-phase ambient theme, a 360 tour), so an MDX author
+ * here are bespoke (a four-phase ambient theme), so an MDX author
  * would end up writing JSX invocations anyway, and a mistyped component name
  * fails the production build with an error a non-developer cannot read. A typed
  * object gives you quoted strings inside a file whose shape cannot drift, plus a
@@ -119,10 +119,6 @@ export type HouseContent = {
   body: string[];
   /** Short factual lines, shown as a list. */
   facts: HouseFact[];
-  /** Viewpoints in `content/panoramas` that belong to this house. */
-  panoramaNodeIds: string[];
-  /** Which panorama the tour opens on for this house. */
-  startNodeId: string;
   /** Key into `SITE.airbnb`. The URL itself lives in exactly one file. */
   airbnb: HouseId;
 };
@@ -145,36 +141,16 @@ export type Photo = {
    * never rendered: the photographs on `/farm` carry no visible captions.
    */
   alt: string;
-};
-
-/** A single 360 viewpoint. */
-export type PanoNode = {
-  /** Also the directory name under `public/panoramas`. Keep them identical. */
-  id: string;
-  /** Which house this viewpoint belongs to, or the land that holds both. */
-  house: HouseId | 'land';
-  /** Shown in the viewer chrome and announced to screen readers. */
-  name: string;
   /**
-   * Describes the view for anyone who cannot see it. Never decorative.
+   * The file's real pixel size.
    *
-   * Every one of these currently describes an image that has not been taken:
-   * the files under `public/panoramas` are generated placeholders. So the alt
-   * text says what the viewpoint is and stops there. Rewrite each one against
-   * the real photograph when it lands, not before.
+   * Stated per photograph rather than assumed, because these are not one shape:
+   * the tank house set is 1200x900, most of the tree house set is 1200x900 or
+   * 1200x800, and a few are neither. `PhotoGrid` used to hand `next/image` a
+   * hardcoded 1200x900 for all of them, which is simply false data in the DOM.
+   * `scripts/verify-photos.mjs` asserts these against the actual files in
+   * `prebuild`, so they cannot drift from what is on disk.
    */
-  alt: string;
-  /** Opening direction in radians. Point it at the reason the node exists. */
-  defaultYaw: number;
-  /** Phases with a real image. `[]` means only `default.webp` exists. */
-  variants: Phase[];
-  /** Outgoing links, resolved into virtual-tour arrows. */
-  links: { nodeId: string; yaw: number; label: string }[];
-  /** Deferred behind a click rather than loaded on scroll. */
-  clickToEnter?: boolean;
-  /**
-   * True when the viewpoint itself is a stand-in: the imagery is generated
-   * rather than photographed on site.
-   */
-  provisional?: boolean;
+  width: number;
+  height: number;
 };
